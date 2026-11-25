@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Author Debuts</title>
+  <meta name="description" content="Each author's debut book, the year, and whether it started a series.">
+  <meta name="theme-color" content="#F6F1E7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#181715" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Debuts">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- List screen -->
+  <main id="list-view" class="view" aria-labelledby="app-title">
+    <header class="app-header">
+      <h1 id="app-title">Author Debuts</h1>
+      <p class="progress-text" id="progress-text" aria-live="polite"></p>
+      <div class="progress-track" role="progressbar" id="progress-bar" aria-label="Debuts read" aria-valuemin="0">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </header>
+
+    <div class="controls">
+      <div class="search">
+        <label for="search" class="visually-hidden">Search authors, pen names or titles</label>
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search" type="search" placeholder="Search author, pen name or title" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
+        <button type="button" id="search-clear" class="search-clear" aria-label="Clear search" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+
+      <div class="controls-row">
+        <div class="segmented" role="group" aria-label="Show">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="unread" aria-pressed="false">To read</button>
+          <button type="button" data-filter="read" aria-pressed="false">Read</button>
+        </div>
+        <label class="sort">
+          <span class="visually-hidden">Sort</span>
+          <select id="sort">
+            <option value="author">A–Z by author</option>
+            <option value="year">By debut year</option>
+          </select>
+          <svg class="sort-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </label>
+      </div>
+    </div>
+
+    <div id="banner"></div>
+    <ul id="cards" class="cards" aria-label="Authors"></ul>
+    <div id="empty"></div>
+
+    <footer class="app-footer">
+      <button type="button" id="export" class="export-btn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+        Export list (CSV)
+      </button>
+      <p class="footnote">Your ticks are saved on this phone only. Clearing Safari's website data erases them, so export now and then to keep a copy.</p>
+    </footer>
+  </main>
+
+  <!-- Detail screen -->
+  <main id="detail-view" class="view" hidden aria-live="polite"></main>
+
+  <script src="app.js"></script>
+</body>
+</html>

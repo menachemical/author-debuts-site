@@ -1,1 +1,69 @@
-[]
+[
+  {
+    "name": "Agatha Christie",
+    "debut": { "title": "The Mysterious Affair at Styles", "year": 1920, "type": "novel", "publishedAs": "" },
+    "series": { "started": true, "name": "Hercule Poirot" },
+    "pseudonyms": [
+      {
+        "name": "Mary Westmacott",
+        "first": { "title": "Giant's Bread", "year": 1930, "type": "novel" },
+        "series": { "started": false, "name": "" }
+      }
+    ],
+    "awards": [],
+    "notes": "",
+    "confidence": "high",
+    "sources": ["https://en.wikipedia.org/wiki/The_Mysterious_Affair_at_Styles"],
+    "images": { "olAuthorKey": "", "coverId": null, "isbn": "", "wikipediaTitle": "Agatha Christie" }
+  },
+  {
+    "name": "Tana French",
+    "debut": { "title": "In the Woods", "year": 2007, "type": "novel", "publishedAs": "" },
+    "series": { "started": true, "name": "Dublin Murder Squad" },
+    "pseudonyms": [],
+    "awards": ["Edgar Award – Best First Novel"],
+    "notes": "",
+    "confidence": "high",
+    "sources": ["https://en.wikipedia.org/wiki/In_the_Woods_(novel)"],
+    "images": { "olAuthorKey": "", "coverId": null, "isbn": "", "wikipediaTitle": "Tana French" }
+  },
+  {
+    "name": "Louise Penny",
+    "debut": { "title": "Still Life", "year": 2005, "type": "novel", "publishedAs": "" },
+    "series": { "started": true, "name": "Chief Inspector Gamache" },
+    "pseudonyms": [],
+    "awards": ["Anthony Award – Best First Novel"],
+    "notes": "",
+    "confidence": "high",
+    "sources": ["https://en.wikipedia.org/wiki/Still_Life_(Penny_novel)"],
+    "images": { "olAuthorKey": "", "coverId": null, "isbn": "", "wikipediaTitle": "Louise Penny" }
+  },
+  {
+    "name": "J.K. Rowling",
+    "debut": { "title": "Harry Potter and the Philosopher's Stone", "year": 1997, "type": "novel", "publishedAs": "" },
+    "series": { "started": true, "name": "Harry Potter" },
+    "pseudonyms": [
+      {
+        "name": "Robert Galbraith",
+        "first": { "title": "The Cuckoo's Calling", "year": 2013, "type": "novel" },
+        "series": { "started": true, "name": "Cormoran Strike" }
+      }
+    ],
+    "awards": [],
+    "notes": "",
+    "confidence": "high",
+    "sources": ["https://en.wikipedia.org/wiki/J._K._Rowling"],
+    "images": { "olAuthorKey": "", "coverId": null, "isbn": "", "wikipediaTitle": "J. K. Rowling" }
+  },
+  {
+    "name": "Dorothy L. Sayers",
+    "debut": { "title": "Op. I", "year": 1916, "type": "poetry", "publishedAs": "" },
+    "series": { "started": false, "name": "" },
+    "pseudonyms": [],
+    "awards": [],
+    "notes": "Her first novel, Whose Body? (1923), began the Lord Peter Wimsey series.",
+    "confidence": "low",
+    "sources": ["https://en.wikipedia.org/wiki/Dorothy_L._Sayers"],
+    "images": { "olAuthorKey": "", "coverId": null, "isbn": "", "wikipediaTitle": "Dorothy L. Sayers" }
+  }
+]
