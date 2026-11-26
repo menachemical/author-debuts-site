@@ -200,7 +200,11 @@ function renderList() {
 
 function renderDetail(a) {
   const d = a.debut || {};
-  const extraNotes = a.notes ? `<p class="section-label">Notes</p><p class="notes">${esc(a.notes)}</p>` : '';
+  const sh = a.sheet || {};
+  const sheetNote = sh.correct === false && sh.title
+    ? `<p class="notes">Your spreadsheet had <em>${esc(sh.title)}</em>${sh.year ? ` (${esc(sh.year)})` : ''}.${sh.discrepancy ? ` ${esc(sh.discrepancy)}` : ''}</p>` : '';
+  const extraNotes = a.notes || sheetNote
+    ? `<p class="section-label">Notes</p>${a.notes ? `<p class="notes">${esc(a.notes)}</p>` : ''}${sheetNote}` : '';
   detailView.innerHTML = `
     <button type="button" class="back" data-action="back">${icon.back}All authors</button>
     <article class="detail${isRead(a) ? ' is-read' : ''}">
