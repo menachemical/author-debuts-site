@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
   <!-- List screen -->
@@ -32,28 +32,26 @@
 
     <div class="controls">
       <div class="search">
-        <label for="search" class="visually-hidden">Search authors, pen names or titles</label>
-        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="search" type="search" placeholder="Search author, pen name or title" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
+        <label for="search" class="visually-hidden">Search</label>
+        <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search" type="search" placeholder="Author, pen name or title" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
         <button type="button" id="search-clear" class="search-clear" aria-label="Clear search" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </div>
 
-      <div class="controls-row">
-        <div class="segmented" role="group" aria-label="Show">
-          <button type="button" data-filter="all" aria-pressed="true">All</button>
-          <button type="button" data-filter="unread" aria-pressed="false">To read</button>
-          <button type="button" data-filter="read" aria-pressed="false">Read</button>
-        </div>
-        <label class="sort">
-          <span class="visually-hidden">Sort</span>
-          <select id="sort">
-            <option value="author">A–Z by author</option>
-            <option value="year">By debut year</option>
-          </select>
-          <svg class="sort-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-        </label>
+      <div class="segmented" role="group" aria-label="Show">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="unread" aria-pressed="false">To read</button>
+        <button type="button" data-filter="read" aria-pressed="false">Read</button>
+      </div>
+
+      <div class="sort">
+        <label for="sort">Sort</label>
+        <select id="sort">
+          <option value="author">A–Z by author</option>
+          <option value="year">By debut year</option>
+        </select>
       </div>
     </div>
 
@@ -63,16 +61,16 @@
 
     <footer class="app-footer">
       <button type="button" id="export" class="export-btn">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
         Export list (CSV)
       </button>
-      <p class="footnote">Your ticks are saved on this phone only. Clearing Safari's website data erases them, so export now and then to keep a copy.</p>
+      <p class="footnote">Ticks are saved on this phone only. Clearing Safari’s website data erases them, so export now and then.</p>
     </footer>
   </main>
 
   <!-- Detail screen -->
   <main id="detail-view" class="view" hidden aria-live="polite"></main>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

@@ -57,60 +57,64 @@ function setRead(a, value) {
   store.set(READ_KEY, readMap);
 }
 
-const isNovel = (type) => !type || /^novel$/i.test(type.trim());
+const isNovel = (type) => !type || /^novel\b/i.test(type.trim());
 
-// ---------- Icons ----------
+// ---------- Icons (sizes set inline so an icon can never render huge if CSS is missing) ----------
 
+const svg = (size, body, extra = '') => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"${extra}>${body}</svg>`;
 const icon = {
-  check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
-  chevron: '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>',
-  back: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>',
-  ribbon: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5 7 21l5-2.5 5 2.5-1.5-7.5"/></svg>',
-  star: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>',
+  check: (n = 18) => svg(n, '<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
+  chevron: svg(22, '<path d="m9 6 6 6-6 6"/>', ' class="chev"'),
+  back: svg(24, '<path d="m15 6-6 6 6 6"/>'),
+  ribbon: svg(18, '<circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/>'),
+  info: svg(17, '<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/>'),
+  star: svg(26, '<path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6L12 16.7 6.7 19.6l1.1-6L3.4 9.4l6-.8z"/>'),
+  search: svg(36, '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>', ' style="stroke-width:1.6"'),
+  image: svg(22, '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/>', ' style="stroke-width:1.8"'),
 };
 
 // ---------- Rendering pieces shared by card + detail ----------
 
 function seriesHTML(a) {
+  if (!(a.debut && a.debut.title)) return '';
   return a.series && a.series.started && a.series.name
-    ? `<p class="series"><span class="label">Starts:</span> <strong>${esc(a.series.name)}</strong></p>`
+    ? `<p class="line"><span class="label">Starts:</span> ${esc(a.series.name)}</p>`
     : '<p class="standalone">Standalone</p>';
 }
 
-function pseudonymsHTML(a) {
+function pensHTML(a) {
   const list = (a.pseudonyms || []).filter((p) => p && p.name);
   if (!list.length) return '';
-  return `<ul class="pseudonyms">${list.map((p) => {
+  return `<div class="pens">${list.map((p) => {
     const f = p.first || {};
-    const year = f.year ? ` (${esc(f.year)})` : '';
-    const series = p.series && p.series.started && p.series.name ? `, starts ${esc(p.series.name)}` : '';
-    const title = f.title ? ` <em>${esc(f.title)}</em>${year}${series}` : '';
-    return `<li><strong>as ${esc(p.name)}:</strong>${title}</li>`;
-  }).join('')}</ul>`;
+    const tail = [f.year ? `(${esc(f.year)})` : '', p.series && p.series.started && p.series.name ? `, starts ${esc(p.series.name)}` : ''].join('');
+    return `<p class="pen"><strong>as ${esc(p.name)}:</strong>${f.title ? ` <em>${esc(f.title)}</em> ${tail}` : ''}</p>`;
+  }).join('')}</div>`;
 }
 
 function awardsHTML(a) {
   const list = (a.awards || []).filter(Boolean);
-  if (!list.length) return '';
-  return `<ul class="awards" aria-label="Awards">${list.map((w) => `<li>${icon.ribbon}<span>${esc(w)}</span></li>`).join('')}</ul>`;
+  return list.length ? `<p class="awards">${icon.ribbon}<span>${list.map(esc).join(' · ')}</span></p>` : '';
 }
 
-function metaHTML(a) {
+function metaHTML(a, prefix = '') {
   const d = a.debut || {};
   const bits = [];
-  if (d.year) bits.push(`<span class="year">${esc(d.year)}</span>`);
+  if (d.year) bits.push(`<span>${prefix}${esc(d.year)}</span>`);
   if (!isNovel(d.type)) bits.push(`<span class="pill">${esc(d.type)}</span>`);
   if (d.publishedAs) bits.push(`<span>as ${esc(d.publishedAs)}</span>`);
-  return bits.length ? `<div class="meta">${bits.join('')}</div>` : '';
+  return bits.length ? `<span class="meta">${bits.join('')}</span>` : '';
 }
 
-const unverifiedHTML = (a) => (a.confidence && a.confidence !== 'high')
-  ? '<p class="unverified">Not yet verified. Worth a double-check.</p>' : '';
+const unverifiedHTML = (a, withIcon = true) => (a.confidence && a.confidence !== 'high')
+  ? `<p class="unverified">${withIcon ? icon.info : ''}<span>Not yet verified. Worth a double-check.</span></p>` : '';
+
+const toggleLabel = (a, read) => (read ? `${a.name}: read. Tap to untick.` : `Mark ${a.name} as read`);
 
 function toggleHTML(a, big = false) {
   const read = isRead(a);
-  return `<button type="button" class="read-toggle${big ? ' big' : ''}" data-read="${esc(a.slug)}" aria-pressed="${read}" aria-label="${read ? 'Read' : "I've read it"}: ${esc(a.name)}">
-    <span class="box">${icon.check}</span><span class="read-label">${read ? 'Read' : "I've read it"}</span>
+  return `<button type="button" class="read-toggle${big ? ' big' : ''}" data-read="${esc(a.slug)}" aria-pressed="${read}" aria-label="${esc(toggleLabel(a, read))}">
+    <span class="box">${icon.check(big ? 19 : 18)}</span><span class="read-label">${read ? 'Read' : 'I’ve read it'}</span>
   </button>`;
 }
 
@@ -137,28 +141,31 @@ function visibleAuthors() {
 function cardHTML(a) {
   const read = isRead(a);
   return `<li class="card${read ? ' is-read' : ''}" data-slug="${esc(a.slug)}">
-    <button type="button" class="card-open" data-open="${esc(a.slug)}" aria-label="${esc(a.name)}, ${esc(a.debut && a.debut.title)}. Open details">
-      <div class="card-head">
-        <h2 class="author">${esc(a.name)}</h2>
-        <p class="title">${esc((a.debut && a.debut.title) || 'Debut unknown')}</p>
-      </div>
-      ${icon.chevron}
-    </button>
-    <div class="card-body">
-      ${metaHTML(a)}
-      ${seriesHTML(a)}
-      ${pseudonymsHTML(a)}
-      ${awardsHTML(a)}
-      ${unverifiedHTML(a)}
-    </div>
-    <div class="card-foot">${toggleHTML(a)}</div>
+    <h2 class="card-heading">
+      <button type="button" class="card-open" data-open="${esc(a.slug)}">
+        <span class="stack">
+          <span class="author">${esc(a.name)}</span>
+          <span>
+            <span class="title">${esc((a.debut && a.debut.title) || 'Debut not found yet')}</span>
+            ${metaHTML(a)}
+          </span>
+        </span>
+        ${icon.chevron}
+      </button>
+    </h2>
+    ${seriesHTML(a)}
+    ${pensHTML(a)}
+    ${awardsHTML(a)}
+    ${unverifiedHTML(a)}
+    <div class="divider"></div>
+    ${toggleHTML(a)}
   </li>`;
 }
 
 function renderProgress() {
   const total = authors.length;
   const done = authors.filter(isRead).length;
-  $('#progress-text').innerHTML = `<strong>${done}</strong> of ${total} debuts read`;
+  $('#progress-text').textContent = `${done} of ${total} debuts read`;
   const bar = $('#progress-bar');
   bar.setAttribute('aria-valuemax', String(total));
   bar.setAttribute('aria-valuenow', String(done));
@@ -172,21 +179,22 @@ function renderList() {
   $('#cards').innerHTML = list.map(cardHTML).join('');
 
   $('#banner').innerHTML = total > 0 && done === total && !ui.query
-    ? `<div class="banner" role="status">${icon.star}<div><strong>All done!</strong><p>You've read every debut on the list.</p></div></div>`
+    ? `<section class="banner" role="status"><span class="banner-icon">${icon.star}</span><div><h2>All done!</h2><p>You’ve read every debut on the list.</p></div></section>`
     : '';
 
   let empty = '';
   if (!list.length) {
     if (ui.query.trim()) {
-      empty = `<div class="empty"><h2>No authors match “${esc(ui.query.trim())}”</h2>
-        <p>Check the spelling, or try a book title.</p>
-        <button type="button" class="btn" data-action="clear-search">Clear search</button></div>`;
+      empty = `<section class="empty">${icon.search}
+        <p class="big-line">No authors match “${esc(ui.query.trim())}”</p>
+        <p class="sub">Check the spelling, or try a book title.</p>
+        <button type="button" class="outline-btn" data-action="clear-search">Clear search</button></section>`;
     } else if (ui.filter === 'read') {
-      empty = '<div class="empty"><h2>Nothing ticked off yet.</h2><p>Tick “I’ve read it” on a card once you’ve read that debut.</p></div>';
-    } else if (ui.filter === 'unread' && total) {
-      empty = '<div class="empty"><h2>Nothing left to read.</h2><p>Every debut on the list is ticked off.</p></div>';
+      empty = '<p class="quiet-empty">Nothing ticked off yet. Your first one will show up here.</p>';
+    } else if (ui.filter === 'unread' && total && done < total) {
+      empty = '<p class="quiet-empty">Nothing left to read. Every debut on the list is ticked off.</p>';
     } else if (!total) {
-      empty = '<div class="empty"><h2>No authors yet.</h2><p>The list is still being put together.</p></div>';
+      empty = '<p class="quiet-empty">No authors yet. The list is still being put together.</p>';
     }
   }
   $('#empty').innerHTML = empty;
@@ -201,31 +209,32 @@ function renderList() {
 function renderDetail(a) {
   const d = a.debut || {};
   const sh = a.sheet || {};
-  const sheetNote = sh.correct === false && sh.title
-    ? `<p class="notes">Your spreadsheet had <em>${esc(sh.title)}</em>${sh.year ? ` (${esc(sh.year)})` : ''}.${sh.discrepancy ? ` ${esc(sh.discrepancy)}` : ''}</p>` : '';
-  const extraNotes = a.notes || sheetNote
-    ? `<p class="section-label">Notes</p>${a.notes ? `<p class="notes">${esc(a.notes)}</p>` : ''}${sheetNote}` : '';
+  const notes = [
+    a.notes ? `<p class="notes">${esc(a.notes)}</p>` : '',
+    sh.correct === false && sh.title
+      ? `<p class="notes">Your spreadsheet had <em>${esc(sh.title)}</em>${sh.year ? ` (${esc(sh.year)})` : ''}.${sh.discrepancy ? ` ${esc(sh.discrepancy)}` : ''}</p>` : '',
+  ].join('');
   detailView.innerHTML = `
-    <button type="button" class="back" data-action="back">${icon.back}All authors</button>
-    <article class="detail${isRead(a) ? ' is-read' : ''}">
+    <div class="detail${isRead(a) ? ' is-read' : ''}">
+      <button type="button" class="back" data-action="back">${icon.back}All authors</button>
       <div class="visuals">
-        <div class="cover loading" id="cover" aria-hidden="true"></div>
-        <div class="photo loading" id="photo" aria-hidden="true"></div>
+        <figure id="cover-fig"><div class="cover loading" id="cover" aria-hidden="true"></div></figure>
+        <figure class="photo-fig" id="photo-fig"><div class="photo loading" id="photo" aria-hidden="true"></div></figure>
       </div>
-      <h1 class="author" tabindex="-1">${esc(a.name)}</h1>
-      <p class="title">${esc(d.title || 'Debut unknown')}</p>
-      <div class="card-body">
-        ${metaHTML(a)}
+      <div class="info">
+        <h1 tabindex="-1">${esc(a.name)}</h1>
+        <div>
+          <p class="title">${esc(d.title || 'Debut not found yet')}</p>
+          ${metaHTML(a, 'Debut, ')}
+        </div>
         ${seriesHTML(a)}
-        ${(a.pseudonyms || []).length ? '<p class="section-label">Pen names</p>' : ''}
-        ${pseudonymsHTML(a)}
-        ${(a.awards || []).length ? '<p class="section-label">Awards</p>' : ''}
+        ${pensHTML(a)}
         ${awardsHTML(a)}
-        ${unverifiedHTML(a)}
-        ${extraNotes}
+        ${unverifiedHTML(a, false)}
+        ${notes}
       </div>
-      <div class="read-wrap">${toggleHTML(a, true)}</div>
-    </article>`;
+      ${toggleHTML(a, true)}
+    </div>`;
   loadImages(a);
 }
 
@@ -307,29 +316,40 @@ async function findPhoto(a) {
   return img.wikipediaTitle ? null : wikiPhoto(a.name.split(/\s+(?:&|and)\s+/i)[0], true);
 }
 
+function setCaption(figId, text) {
+  const fig = $('#' + figId);
+  if (!fig) return;
+  const old = $('figcaption', fig);
+  if (old) old.remove();
+  if (text) fig.insertAdjacentHTML('beforeend', `<figcaption>${text}</figcaption>`);
+}
+
 function paintCover(a, url) {
   const el = $('#cover');
   if (!el) return;
-  el.classList.remove('loading');
   if (url) {
     el.className = 'cover';
     el.innerHTML = `<img src="${esc(url)}" alt="" referrerpolicy="no-referrer">`;
+    setCaption('cover-fig', '');
   } else {
     el.className = 'cover fallback';
-    el.textContent = (a.debut && a.debut.title) || '';
+    el.innerHTML = `<span class="cover-title">${esc((a.debut && a.debut.title) || '')}</span>
+      <span class="cover-foot">${icon.image}<span>${esc(a.name)}</span></span>`;
+    setCaption('cover-fig', 'No cover found');
   }
 }
 
 function paintPhoto(a, url) {
   const el = $('#photo');
   if (!el) return;
-  el.classList.remove('loading');
   if (url) {
     el.className = 'photo';
     el.innerHTML = `<img src="${esc(url)}" alt="" referrerpolicy="no-referrer">`;
+    setCaption('photo-fig', '');
   } else {
     el.className = 'photo fallback';
     el.textContent = initials(a.name);
+    setCaption('photo-fig', 'No photo found');
   }
 }
 
@@ -436,8 +456,8 @@ function toggleRead(slug) {
     const read = isRead(a);
     const btn = $('[data-read]', detailView);
     btn.setAttribute('aria-pressed', String(read));
-    btn.setAttribute('aria-label', `${read ? 'Read' : "I've read it"}: ${a.name}`);
-    $('.read-label', btn).textContent = read ? 'Read' : "I've read it";
+    btn.setAttribute('aria-label', toggleLabel(a, read));
+    $('.read-label', btn).textContent = read ? 'Read' : 'I’ve read it';
     $('.detail', detailView).classList.toggle('is-read', read);
     return;
   }
