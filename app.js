@@ -422,7 +422,8 @@ function goBack() {
 function exportTable() {
   const header = ['Author', 'Debut title', 'Year', 'Type', 'Published as', 'Started a series', 'Series',
     'Pen names', 'Awards', 'Notes', 'Confidence', 'Read'];
-  const rows = [...authors].sort((x, y) => x.sortKey.localeCompare(y.sortKey)).map((a) => {
+  // The sheet reads A–Z down the Author column as written (first name first), like her original list.
+  const rows = [...authors].sort((x, y) => x.name.localeCompare(y.name, undefined, { sensitivity: 'base' })).map((a) => {
     const d = a.debut || {};
     const pens = (a.pseudonyms || []).map((p) => {
       const f = p.first || {};
