@@ -485,7 +485,13 @@ async function syncSheet() {
     const when = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
     setSyncStatus(`Sheet updated at ${when}.`, false, true);
   } catch (err) {
-    setSyncStatus('Couldn’t update the Google Sheet. Check your connection and try again, or', true, true);
+    // A rejected fetch (TypeError) means the browser never got a readable answer: usually the
+    // deployment isn't set to "Anyone", so Google answered with a sign-in page instead.
+    const why = err instanceof TypeError
+      ? 'Google didn’t let the app in. Make sure the deployment’s “Who has access” is set to Anyone.'
+      : `Google said: ${err.message}`;
+    console.error('Sheet sync failed:', err);
+    setSyncStatus(`Couldn’t update the Google Sheet. ${why}`, true, true);
   } finally {
     btn.disabled = false;
   }
