@@ -457,9 +457,9 @@ function exportCSV() {
 const SHEET_KEY = 'authorDebuts.sheetUrl.v1';
 const SHEET_URL_RE = /^https:\/\/script\.google(usercontent)?\.com\/.+/;
 
-function setSyncStatus(text, isError = false) {
+function setSyncStatus(text, isError = false, withChange = false) {
   const el = $('#sync-status');
-  el.textContent = text;
+  el.innerHTML = esc(text) + (withChange ? ' <button type="button" id="sheet-change" class="link-btn">Change sheet</button>' : '');
   el.classList.toggle('is-error', isError);
 }
 
@@ -482,10 +482,10 @@ async function syncSheet() {
     const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ rows: exportTable() }) });
     const out = await res.json().catch(() => null);
     if (!res.ok || !out || !out.ok) throw new Error((out && out.error) || `HTTP ${res.status}`);
-    const when = new Date().toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
-    setSyncStatus(`Google Sheet updated, ${out.rows} authors (${when}).`);
+    const when = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    setSyncStatus(`Sheet updated at ${when}.`, false, true);
   } catch (err) {
-    setSyncStatus('Couldn’t update the Google Sheet. Check your connection, or tap “Change sheet” to re-paste its link.', true);
+    setSyncStatus('Couldn’t update the Google Sheet. Check your connection and try again, or', true, true);
   } finally {
     btn.disabled = false;
   }
@@ -556,10 +556,8 @@ $('#sheet-form').addEventListener('submit', (e) => {
   if (!SHEET_URL_RE.test(url)) { $('#sheet-url-error').hidden = false; return; }
   store.set(SHEET_KEY, url);
   $('#sheet-dialog').close();
-  $('#sheet-change').hidden = false;
   syncSheet();
 });
-$('#sheet-change').hidden = !store.get(SHEET_KEY, '');
 
 window.addEventListener('hashchange', route);
 

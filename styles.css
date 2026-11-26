@@ -221,10 +221,6 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
   margin-top: 8px; padding-top: 14px; border-top: 1px solid var(--border);
   display: flex; flex-direction: column; align-items: center; gap: 4px;
 }
-.export-btn {
-  min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px;
-  background: none; border: 0; font-size: 16px; color: var(--muted);
-}
 .footnote { margin: 0; max-width: 32em; text-align: center; font-size: 15px; color: var(--muted); }
 
 /* ---------- Detail ---------- */
@@ -293,7 +289,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 }
 @media (hover: hover) {
   .card-open:hover .author { text-decoration: underline; text-underline-offset: 3px; }
-  .export-btn:hover, .back:hover { opacity: .8; }
+  .head-btn:hover, .back:hover { opacity: .8; }
 }
 
 /* Empty slots (banner, empty state) must not add an extra flex gap. */
@@ -301,12 +297,20 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 
 /* ---------- Google Sheet sync ---------- */
 
-.sync-row { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: center; }
-.export-btn:disabled { opacity: .6; cursor: progress; }
-.link-btn { min-height: 44px; padding: 0 8px; background: none; border: 0; font-size: 15px; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
-.sync-status { margin: 0; max-width: 32em; text-align: center; font-size: 15px; color: var(--accent); }
+.title-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.header-actions { display: flex; gap: 6px; flex: 0 0 auto; }
+.head-btn {
+  min-height: 44px; min-width: 44px; display: flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 0 12px; font-size: 16px; font-weight: 700; color: var(--accent);
+  background: var(--card); border: 1.5px solid var(--border); border-radius: 12px;
+}
+.head-btn.icon-only { padding: 0; color: var(--muted); }
+.head-btn:disabled { opacity: .6; cursor: progress; }
+.link-btn { min-height: 44px; padding: 0 4px; background: none; border: 0; font-size: 15px; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.sync-status { margin: 0; font-size: 15px; color: var(--accent); }
 .sync-status:empty { display: none; }
 .sync-status.is-error { color: var(--muted); font-style: italic; }
+.footnote strong { font-weight: 700; }
 
 .sheet-dialog {
   width: min(520px, calc(100vw - 32px)); padding: 22px 20px; border: 1px solid var(--border); border-radius: 16px;
@@ -327,4 +331,11 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .solid-btn {
   min-height: 48px; padding: 0 22px; font-size: 17px; font-weight: 700;
   color: var(--on-accent); background: var(--accent); border: 1.5px solid var(--accent); border-radius: 12px;
+}
+
+.title-row h1 { white-space: nowrap; min-width: 0; }
+@media (max-width: 420px) {
+  .app-header h1 { font-size: 30px; }
+  .head-btn { padding: 0 10px; }
+  .head-btn.icon-only { padding: 0; }
 }
