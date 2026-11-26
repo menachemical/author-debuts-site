@@ -298,3 +298,33 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 
 /* Empty slots (banner, empty state) must not add an extra flex gap. */
 #banner:empty, #empty:empty { display: none; }
+
+/* ---------- Google Sheet sync ---------- */
+
+.sync-row { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: center; }
+.export-btn:disabled { opacity: .6; cursor: progress; }
+.link-btn { min-height: 44px; padding: 0 8px; background: none; border: 0; font-size: 15px; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.sync-status { margin: 0; max-width: 32em; text-align: center; font-size: 15px; color: var(--accent); }
+.sync-status:empty { display: none; }
+.sync-status.is-error { color: var(--muted); font-style: italic; }
+
+.sheet-dialog {
+  width: min(520px, calc(100vw - 32px)); padding: 22px 20px; border: 1px solid var(--border); border-radius: 16px;
+  background: var(--card); color: var(--ink);
+}
+.sheet-dialog::backdrop { background: rgba(20, 18, 15, .45); }
+.sheet-dialog h2 { margin: 0 0 8px; font-family: var(--serif); font-weight: 600; font-size: 24px; line-height: 1.2; }
+.sheet-dialog p { margin: 0 0 14px; color: var(--muted); }
+.sheet-dialog code { font-size: 15px; overflow-wrap: anywhere; }
+.sheet-dialog label { display: block; font-weight: 700; margin-bottom: 6px; }
+.sheet-dialog input {
+  width: 100%; min-height: 52px; padding: 12px 14px; font-size: 17px; color: var(--ink);
+  background: var(--bg); border: 1.5px solid var(--border); border-radius: 12px;
+}
+.field-error { margin: 8px 0 0 !important; font-size: 15px; color: var(--ink) !important; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+.dialog-actions .outline-btn { margin-top: 0; }
+.solid-btn {
+  min-height: 48px; padding: 0 22px; font-size: 17px; font-weight: 700;
+  color: var(--on-accent); background: var(--accent); border: 1.5px solid var(--accent); border-radius: 12px;
+}

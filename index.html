@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
   <!-- List screen -->
@@ -64,13 +64,35 @@
         <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
         Export list (CSV)
       </button>
+      <div class="sync-row">
+        <button type="button" id="sync" class="export-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></svg>
+          Sync to Google Sheet
+        </button>
+        <button type="button" id="sheet-change" class="link-btn" hidden>Change sheet</button>
+      </div>
+      <p id="sync-status" class="sync-status" role="status" aria-live="polite"></p>
       <p class="footnote">Ticks are saved on this phone only. Clearing Safari’s website data erases them, so export now and then.</p>
     </footer>
   </main>
 
+  <dialog id="sheet-dialog" class="sheet-dialog" aria-labelledby="sheet-title">
+    <form id="sheet-form" method="dialog">
+      <h2 id="sheet-title">Connect your Google Sheet</h2>
+      <p>Paste the web app link from your sheet’s <strong>Extensions → Apps Script → Deploy</strong>. It starts with <code>https://script.google.com/</code>. You only do this once on this phone.</p>
+      <label for="sheet-url">Sheet link</label>
+      <input id="sheet-url" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec">
+      <p id="sheet-url-error" class="field-error" hidden>That doesn’t look like an Apps Script link. It should start with https://script.google.com/</p>
+      <div class="dialog-actions">
+        <button type="button" id="sheet-cancel" class="outline-btn">Cancel</button>
+        <button type="submit" class="solid-btn">Save and sync</button>
+      </div>
+    </form>
+  </dialog>
+
   <!-- Detail screen -->
   <main id="detail-view" class="view" hidden aria-live="polite"></main>
 
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

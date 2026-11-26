@@ -418,7 +418,8 @@ function goBack() {
 
 // ---------- CSV export ----------
 
-function exportCSV() {
+// One table, shared by the CSV download and the Google Sheet sync, so both always match.
+function exportTable() {
   const header = ['Author', 'Debut title', 'Year', 'Type', 'Published as', 'Started a series', 'Series',
     'Pen names', 'Awards', 'Notes', 'Confidence', 'Read'];
   const rows = [...authors].sort((x, y) => x.sortKey.localeCompare(y.sortKey)).map((a) => {
@@ -427,15 +428,19 @@ function exportCSV() {
       const f = p.first || {};
       return `${p.name}: ${f.title || ''}${f.year ? ` (${f.year})` : ''}${p.series && p.series.started && p.series.name ? `, starts ${p.series.name}` : ''}`;
     }).join('; ');
-    return [a.name, d.title, d.year, d.type, d.publishedAs, a.series && a.series.started ? 'Yes' : 'No',
-      a.series && a.series.started ? a.series.name : '', pens, (a.awards || []).join('; '), a.notes,
-      a.confidence, isRead(a) ? 'Yes' : 'No'];
+    return [a.name, d.title || '', d.year || '', d.type || '', d.publishedAs || '', a.series && a.series.started ? 'Yes' : 'No',
+      a.series && a.series.started ? a.series.name : '', pens, (a.awards || []).join('; '), a.notes || '',
+      a.confidence || '', isRead(a) ? 'Yes' : 'No'];
   });
+  return [header, ...rows];
+}
+
+function exportCSV() {
   const cell = (v) => {
     const s = String(v ?? '');
     return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
   };
-  const csv = '﻿' + [header, ...rows].map((r) => r.map(cell).join(',')).join('\r\n');
+  const csv = '﻿' + exportTable().map((r) => r.map(cell).join(',')).join('\r\n');
   const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const link = Object.assign(document.createElement('a'), { href: url, download: 'author-debuts.csv' });
@@ -443,6 +448,47 @@ function exportCSV() {
   link.click();
   link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+// ---------- Google Sheet sync ----------
+// The sheet side is tools/google-sheet-sync.gs, deployed from the sheet as a web app.
+// Its URL is pasted once and kept on this device only (never in the code, since the site is public).
+
+const SHEET_KEY = 'authorDebuts.sheetUrl.v1';
+const SHEET_URL_RE = /^https:\/\/script\.google(usercontent)?\.com\/.+/;
+
+function setSyncStatus(text, isError = false) {
+  const el = $('#sync-status');
+  el.textContent = text;
+  el.classList.toggle('is-error', isError);
+}
+
+function openSheetSetup() {
+  const dlg = $('#sheet-dialog');
+  $('#sheet-url').value = store.get(SHEET_KEY, '') || '';
+  $('#sheet-url-error').hidden = true;
+  dlg.showModal();
+  $('#sheet-url').focus();
+}
+
+async function syncSheet() {
+  const url = store.get(SHEET_KEY, '');
+  if (!url) { openSheetSetup(); return; }
+  const btn = $('#sync');
+  btn.disabled = true;
+  setSyncStatus('Updating your Google Sheet…');
+  try {
+    // text/plain keeps this a "simple" request, which Apps Script accepts without a CORS preflight.
+    const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ rows: exportTable() }) });
+    const out = await res.json().catch(() => null);
+    if (!res.ok || !out || !out.ok) throw new Error((out && out.error) || `HTTP ${res.status}`);
+    const when = new Date().toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+    setSyncStatus(`Google Sheet updated, ${out.rows} authors (${when}).`);
+  } catch (err) {
+    setSyncStatus('Couldn’t update the Google Sheet. Check your connection, or tap “Change sheet” to re-paste its link.', true);
+  } finally {
+    btn.disabled = false;
+  }
 }
 
 // ---------- Events ----------
@@ -486,6 +532,9 @@ document.addEventListener('click', (e) => {
   else if (t.dataset.action === 'back') goBack();
   else if (t.dataset.action === 'clear-search' || t.id === 'search-clear') clearSearch();
   else if (t.id === 'export') exportCSV();
+  else if (t.id === 'sync') syncSheet();
+  else if (t.id === 'sheet-change') openSheetSetup();
+  else if (t.id === 'sheet-cancel') $('#sheet-dialog').close();
 });
 
 const searchInput = $('#search');
@@ -500,6 +549,17 @@ function clearSearch() {
   searchInput.focus();
 }
 function saveUI() { store.set(UI_KEY, { filter: ui.filter, sort: ui.sort }); }
+
+$('#sheet-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const url = $('#sheet-url').value.trim();
+  if (!SHEET_URL_RE.test(url)) { $('#sheet-url-error').hidden = false; return; }
+  store.set(SHEET_KEY, url);
+  $('#sheet-dialog').close();
+  $('#sheet-change').hidden = false;
+  syncSheet();
+});
+$('#sheet-change').hidden = !store.get(SHEET_KEY, '');
 
 window.addEventListener('hashchange', route);
 
