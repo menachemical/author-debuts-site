@@ -84,6 +84,7 @@ const icon = {
   back: svg(24, '<path d="m15 6-6 6 6 6"/>'),
   ribbon: svg(18, '<circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/>'),
   info: svg(17, '<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/>'),
+  bulb: svg(20, '<path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3z"/>'),
   trash: svg(18, '<path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13"/><path d="M9 7V4h6v3"/>'),
   star: svg(26, '<path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6L12 16.7 6.7 19.6l1.1-6L3.4 9.4l6-.8z"/>'),
   search: svg(36, '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>', ' style="stroke-width:1.6"'),
@@ -304,14 +305,6 @@ function factsHTML(a) {
   return `<dl class="facts">${rows.map(([k, v]) => `<div class="fact"><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
 }
 
-// Neighbours in the list as it's currently sorted and filtered.
-function neighbours(a) {
-  const list = visibleAuthors().filter((x) => x.status !== 'researching' && x.status !== 'failed');
-  const i = list.findIndex((x) => x.slug === a.slug);
-  if (i < 0) return {};
-  return { prev: list[i - 1], next: list[i + 1] };
-}
-
 function renderDetail(a) {
   const d = a.debut || {};
   const sh = a.sheet || {};
@@ -320,7 +313,6 @@ function renderDetail(a) {
     sh.correct === false && sh.title
       ? `<p class="notes">Your spreadsheet had <em>${esc(sh.title)}</em>${sh.year ? ` (${esc(sh.year)})` : ''}.${sh.discrepancy ? ` ${esc(sh.discrepancy)}` : ''}</p>` : '',
   ].join('');
-  const { prev, next } = neighbours(a);
   const alias = a.displayName && a.displayName !== a.name ? `<p class="real-name">${esc(a.name)}</p>` : '';
   detailView.innerHTML = `
     <div class="detail${isRead(a) ? ' is-read' : ''}">
@@ -331,6 +323,7 @@ function renderDetail(a) {
             <div class="cover loading" id="cover" aria-hidden="true"></div>
             <div class="photo" id="photo" aria-hidden="true" hidden></div>
           </div>
+          ${toggleHTML(a, true)}
         </div>
         <div class="info">
           <div class="heading-row">
@@ -342,12 +335,7 @@ function renderDetail(a) {
           ${factsHTML(a)}
           ${isUnverified(a) ? `<p class="unverified">${UNVERIFIED}</p>` : ''}
           ${notes}
-          ${a.funFact ? `<aside class="margin-note" aria-label="Did you know?"><span class="quote-mark" aria-hidden="true">“</span><p>${esc(a.funFact)}</p></aside>` : ''}
-          ${toggleHTML(a, true)}
-          <nav class="pager" aria-label="Other authors">
-            ${prev ? `<button type="button" class="pager-btn prev" data-open="${esc(prev.slug)}"><span class="pager-dir">‹ Previous author</span><span class="pager-name">${esc(shown(prev))}</span></button>` : '<span></span>'}
-            ${next ? `<button type="button" class="pager-btn next" data-open="${esc(next.slug)}"><span class="pager-dir">Next author ›</span><span class="pager-name">${esc(shown(next))}</span></button>` : '<span></span>'}
-          </nav>
+          ${a.funFact ? `<aside class="fun-fact">${icon.bulb}<div><p class="fun-label">Did you know?</p><p>${esc(a.funFact)}</p></div></aside>` : ''}
           <button type="button" class="remove-link" data-remove="${esc(a.slug)}">${icon.trash}Remove from list</button>
         </div>
       </div>
@@ -939,14 +927,6 @@ function saveUI() { store.set(UI_KEY, { filter: ui.filter, sort: ui.sort }); }
 
 window.addEventListener('hashchange', route);
 
-// Left/right arrows step through authors on the detail screen (not while typing or in a dialog).
-document.addEventListener('keydown', (e) => {
-  if (detailView.hidden || e.altKey || e.ctrlKey || e.metaKey) return;
-  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-  if (e.target.closest('input, textarea, select, dialog[open]') || document.querySelector('dialog[open]')) return;
-  const btn = $(e.key === 'ArrowLeft' ? '.pager-btn.prev' : '.pager-btn.next', detailView);
-  if (btn) { e.preventDefault(); openAuthor(btn.dataset.open); }
-});
 
 // ---------- Boot ----------
 // Show something immediately (last sheet copy, else the bundled list), then refresh from the sheet.

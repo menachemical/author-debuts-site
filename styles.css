@@ -311,25 +311,18 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .fact-line em { font-family: var(--serif); font-size: 18px; }
 .fact .gold { color: var(--gold); }
 
-/* "Did you know?" margin note */
-.margin-note { position: relative; margin: 6px 0 0; padding: 4px 0 0 34px; }
-.margin-note .quote-mark {
-  position: absolute; left: 0; top: -10px; font-family: var(--serif); font-size: 58px; line-height: 1; color: var(--accent);
+/* "Did you know?" */
+.fun-fact {
+  margin-top: 4px; display: flex; gap: 12px; align-items: flex-start;
+  padding: 14px 16px; border-radius: 14px; background: var(--chip); color: var(--ink);
 }
-.margin-note p { margin: 0; font-family: var(--serif); font-style: italic; font-size: 18px; line-height: 1.45; color: var(--ink); }
+.fun-fact svg { margin-top: 2px; color: var(--gold); }
+.fun-fact p { margin: 0; font-size: 16px; }
+.fun-fact .fun-label { font-weight: 700; margin-bottom: 2px; }
 
-.info .read-toggle.big { margin-top: 6px; }
-
-/* Previous / next */
-.pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; padding-top: 14px; border-top: 1px solid var(--border); }
-.pager-btn {
-  display: flex; flex-direction: column; gap: 2px; min-height: 52px; max-width: 48%; padding: 6px 4px;
-  background: none; border: 0; text-align: left; color: var(--ink);
-}
-.pager-btn.next { text-align: right; align-items: flex-end; margin-left: auto; }
-.pager-dir { font-size: 14px; font-weight: 700; color: var(--accent); }
-.pager-name { font-family: var(--serif); font-size: 18px; overflow-wrap: anywhere; }
-@media (hover: hover) { .pager-btn:hover .pager-name { text-decoration: underline; text-underline-offset: 3px; } }
+/* "I've read it" sits right under the cover */
+.visuals { display: flex; flex-direction: column; gap: 14px; }
+.visuals .read-toggle.big { width: 100%; }
 
 /* Phones stack each fact; wider screens put labels in a column */
 @media (min-width: 560px) {
@@ -455,7 +448,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 /* ---------- Remove author ---------- */
 
 .remove-link {
-  align-self: center; margin-top: 18px; min-height: 44px; display: inline-flex; align-items: center; gap: 8px;
+  align-self: flex-start; margin-top: 10px; min-height: 44px; display: inline-flex; align-items: center; gap: 8px;
   padding: 0 12px; background: none; border: 0; font-size: 15px; color: var(--muted);
 }
 @media (hover: hover) { .remove-link:hover { color: var(--danger); } }
@@ -464,3 +457,4 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
   color: var(--on-danger); background: var(--danger); border: 1.5px solid var(--danger); border-radius: 12px;
 }
 .danger-btn:disabled { opacity: .6; cursor: progress; }
+@media (min-width: 900px) { .visuals .read-toggle.big { width: 220px; padding: 0 16px; } }
