@@ -848,12 +848,13 @@ function toggleMenu(open) {
   const btn = $('#menu-btn');
   const menu = $('#menu');
   const show = open ?? menu.hidden;
+  $('#sheet-link').hidden = !connected() || (backend.url !== DEFAULT_BACKEND_URL);
   menu.hidden = !show;
   btn.setAttribute('aria-expanded', String(show));
-  if (show) $('button', menu).focus();
+  if (show) $('button, a:not([hidden])', menu).focus();
 }
 document.addEventListener('click', (e) => {
-  if (!$('#menu').hidden && !e.target.closest('#menu, #menu-btn')) toggleMenu(false);
+  if (!$('#menu').hidden && (!e.target.closest('#menu, #menu-btn') || e.target.closest('#sheet-link'))) toggleMenu(false);
 });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#menu').hidden) { toggleMenu(false); $('#menu-btn').focus(); } });
 
