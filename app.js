@@ -84,6 +84,7 @@ const icon = {
   back: svg(24, '<path d="m15 6-6 6 6 6"/>'),
   ribbon: svg(18, '<circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/>'),
   info: svg(17, '<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/>'),
+  trash: svg(18, '<path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13"/><path d="M9 7V4h6v3"/>'),
   star: svg(26, '<path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6L12 16.7 6.7 19.6l1.1-6L3.4 9.4l6-.8z"/>'),
   search: svg(36, '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>', ' style="stroke-width:1.6"'),
   image: svg(22, '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/>', ' style="stroke-width:1.8"'),
@@ -347,6 +348,7 @@ function renderDetail(a) {
             ${prev ? `<button type="button" class="pager-btn prev" data-open="${esc(prev.slug)}"><span class="pager-dir">‹ Previous author</span><span class="pager-name">${esc(shown(prev))}</span></button>` : '<span></span>'}
             ${next ? `<button type="button" class="pager-btn next" data-open="${esc(next.slug)}"><span class="pager-dir">Next author ›</span><span class="pager-name">${esc(shown(next))}</span></button>` : '<span></span>'}
           </nav>
+          <button type="button" class="remove-link" data-remove="${esc(a.slug)}">${icon.trash}Remove from list</button>
         </div>
       </div>
     </div>`;
@@ -810,6 +812,48 @@ function resumeResearching() {
   }
 }
 
+// ----- Removing an author (with confirmation)
+
+let removing = null;
+function openRemove(slug) {
+  const a = authors.find((x) => x.slug === slug);
+  if (!a) return;
+  if (!connected()) { openSettings(); return; }
+  removing = a;
+  $('#remove-title').textContent = `Remove ${shown(a)}?`;
+  $('#remove-name').textContent = shown(a);
+  $('#remove-error').hidden = true;
+  $('#remove-confirm').disabled = false;
+  $('#remove-dialog').showModal();
+  $('#remove-dialog [data-action="close-dialog"]').focus(); // safe default
+}
+
+$('#remove-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const a = removing;
+  if (!a) return;
+  const btn = $('#remove-confirm');
+  btn.disabled = true;
+  try {
+    await api('remove', { name: a.name });
+  } catch (err) {
+    if (!/not found/i.test(err.message)) { // already gone counts as removed
+      $('#remove-error').textContent = `Couldn’t remove: ${err.message}`;
+      $('#remove-error').hidden = false;
+      btn.disabled = false;
+      return;
+    }
+  }
+  $('#remove-dialog').close();
+  removing = null;
+  setAuthors(authors.filter((x) => x.slug !== a.slug));
+  store.set(RECORDS_KEY, authors.map(({ slug, sortKey, ...r }) => r));
+  delete readMap[a.name]; delete pendingReads[a.name];
+  store.set(READ_KEY, readMap); store.set(PENDING_KEY, pendingReads);
+  setStatus(`Removed ${shown(a)} from the list.`);
+  if (navigatedInApp) history.back(); else location.replace('#/');
+});
+
 // ----- Header menu
 
 function toggleMenu(open) {
@@ -868,6 +912,7 @@ document.addEventListener('click', (e) => {
   else if (t.dataset.open) openAuthor(t.dataset.open);
   else if (t.dataset.filter) { ui.filter = t.dataset.filter; saveUI(); renderList(); }
   else if (t.dataset.retry) research(t.dataset.retry, 'retry');
+  else if (t.dataset.remove) openRemove(t.dataset.remove);
   else if (act === 'back') goBack();
   else if (act === 'clear-search' || t.id === 'search-clear') clearSearch();
   else if (act === 'add') openAdd();

@@ -17,6 +17,8 @@
   --seg: #ECE4D4;
   --seg-active: #FFFDF8;
   --box-border: #8A8172;
+  --danger: #9B2C2C;
+  --on-danger: #FFFFFF;
 
   --serif: "Newsreader", Georgia, serif;
   --sans: "Atkinson Hyperlegible", system-ui, sans-serif;
@@ -42,6 +44,8 @@
     --seg: #2A2722;
     --seg-active: #3C3830;
     --box-border: #8C8475;
+    --danger: #E8A196;
+    --on-danger: #2A1210;
   }
 }
 
@@ -447,3 +451,16 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .advanced { margin-top: 14px; }
 .advanced summary { min-height: 44px; display: flex; align-items: center; color: var(--muted); font-size: 15px; cursor: pointer; }
 .advanced[open] summary { margin-bottom: 6px; }
+
+/* ---------- Remove author ---------- */
+
+.remove-link {
+  align-self: center; margin-top: 18px; min-height: 44px; display: inline-flex; align-items: center; gap: 8px;
+  padding: 0 12px; background: none; border: 0; font-size: 15px; color: var(--muted);
+}
+@media (hover: hover) { .remove-link:hover { color: var(--danger); } }
+.danger-btn {
+  min-height: 48px; padding: 0 22px; font-size: 17px; font-weight: 700;
+  color: var(--on-danger); background: var(--danger); border: 1.5px solid var(--danger); border-radius: 12px;
+}
+.danger-btn:disabled { opacity: .6; cursor: progress; }
