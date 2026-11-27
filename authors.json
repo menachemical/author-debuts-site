@@ -3509,7 +3509,8 @@
    "year": "2021",
    "correct": false,
    "discrepancy": "The Club is the duo's second novel (2022). Their debut as Ellery Lloyd was People Like Her (2021)."
-  }
+  },
+  "displayName": "Ellery Lloyd"
  },
  {
   "name": "Colson Whitehead",
@@ -3674,7 +3675,8 @@
    "year": "2019",
    "correct": false,
    "discrepancy": "D.J. Palmer is a pen name of Daniel Palmer, whose debut was Delirious (2010). The Perfect Daughter (2020) isn't even the first D.J. Palmer book; that was The New Husband (2020)."
-  }
+  },
+  "displayName": "D.J. Palmer"
  },
  {
   "name": "Daniel Stone",
@@ -3812,7 +3814,8 @@
    "year": "2022",
    "correct": false,
    "discrepancy": "'The Last Word' isn't her book. The first Danielle Valentine book is How to Survive Your Murder (2022), and her actual debut is Zip (2012), written as Ellie Rollins."
-  }
+  },
+  "displayName": "Danielle Valentine"
  },
  {
   "name": "Darby Sager",
@@ -6672,7 +6675,8 @@
    "year": "2020",
    "correct": false,
    "discrepancy": "Darby Kane is a pen name of HelenKay Dimon. Pretty Little Wife (2020) is only the first Darby Kane book; her debut was Hardhats and Silk Stockings (2006)."
-  }
+  },
+  "displayName": "Darby Kane"
  },
  {
   "name": "Henry Petroski",
@@ -7142,7 +7146,8 @@
    "year": "2021",
    "correct": true,
    "discrepancy": ""
-  }
+  },
+  "displayName": "Audrey Blake"
  },
  {
   "name": "James McBride",
@@ -11256,7 +11261,8 @@
    "year": "",
    "correct": null,
    "discrepancy": ""
-  }
+  },
+  "displayName": "Liv Constantine"
  },
  {
   "name": "Lynne Reeves",
@@ -16644,7 +16650,8 @@
    "year": "2019",
    "correct": false,
    "discrepancy": "The Whisper Man (2019) is his first book as Alex North. His actual debut is The Third Person (2003), published as Steve Mosby."
-  }
+  },
+  "displayName": "Alex North"
  },
  {
   "name": "Steven Price",
@@ -16696,7 +16703,8 @@
    "year": "",
    "correct": null,
    "discrepancy": ""
-  }
+  },
+  "displayName": "J. M. Miro"
  },
  {
   "name": "Steven Rowley",
@@ -17770,7 +17778,8 @@
    "year": "",
    "correct": null,
    "discrepancy": ""
-  }
+  },
+  "displayName": "T. Kingfisher"
  },
  {
   "name": "V. E. Schwab",

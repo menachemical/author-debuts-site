@@ -14,14 +14,21 @@ const store = {
   },
 };
 
-const READ_KEY = 'authorDebuts.read.v1';     // { "<author name>": true|false }
+const READ_KEY = 'authorDebuts.read.v1';     // { "<author name>": { read, readAt? } } (older: true|false)
 const IMG_KEY = 'authorDebuts.images.v1';    // { "<slug>": { cover, photo } }
 const UI_KEY = 'authorDebuts.ui.v1';         // { filter, sort }
 
 // ---------- State ----------
 
 let authors = [];
-let readMap = store.get(READ_KEY, {});
+let readMap = migrateReads(store.get(READ_KEY, {}));
+
+// Older versions stored plain true/false; those ticks have no date.
+function migrateReads(map) {
+  const out = {};
+  Object.entries(map || {}).forEach(([k, v]) => { out[k] = typeof v === 'object' && v ? v : { read: !!v }; });
+  return out;
+}
 const ui = Object.assign({ filter: 'all', sort: 'author', query: '' }, store.get(UI_KEY, {}), { query: '' });
 let listScrollY = 0;
 
@@ -50,12 +57,21 @@ const initials = (name) => String(name).split(/\s+(?:&|and)\s+/i)[0].replace(/[^
   .split(/[\s.-]+/).filter(Boolean).filter((p) => !SUFFIXES.has(p.toLowerCase()))
   .map((p) => p[0].toUpperCase()).filter((_, i, a) => i === 0 || i === a.length - 1).join('');
 
-const isRead = (a) => (a.name in readMap ? !!readMap[a.name] : !!a.read);
+const isRead = (a) => (a.name in readMap ? !!readMap[a.name].read : !!a.read);
+const readAtOf = (a) => (readMap[a.name] && readMap[a.name].read && readMap[a.name].readAt) || null;
 
 function setRead(a, value) { // local copy; saveReadToSheet() sends it on
-  readMap[a.name] = value;
+  readMap[a.name] = value ? { read: true, readAt: new Date().toISOString() } : { read: false };
   store.set(READ_KEY, readMap);
 }
+
+// Keep a tick's date when the sheet (which only stores yes/no) agrees it's read.
+function readEntryFromSheet(name, read) {
+  const old = readMap[name];
+  return read ? { read: true, readAt: old && old.read ? old.readAt : undefined } : { read: false };
+}
+
+const shown = (a) => a.displayName || a.name; // e.g. the pen name on her list instead of the legal name
 
 const isNovel = (type) => !type || /^novel\b/i.test(type.trim());
 
@@ -70,7 +86,6 @@ const icon = {
   info: svg(17, '<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/>'),
   star: svg(26, '<path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6L12 16.7 6.7 19.6l1.1-6L3.4 9.4l6-.8z"/>'),
   search: svg(36, '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>', ' style="stroke-width:1.6"'),
-  bulb: svg(20, '<path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3z"/>'),
   image: svg(22, '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/>', ' style="stroke-width:1.8"'),
 };
 
@@ -83,13 +98,20 @@ function seriesHTML(a) {
     : '<p class="standalone">Standalone</p>';
 }
 
+const PLACEHOLDER_TITLE = /^\s*(none|n\/?a|unknown|no (books?|titles?)|not (known|found)|-+|—)\b/i;
+const hasRealTitle = (f) => !!(f && f.title && !PLACEHOLDER_TITLE.test(f.title));
+
 function pensHTML(a) {
   const list = (a.pseudonyms || []).filter((p) => p && p.name);
   if (!list.length) return '';
   return `<div class="pens">${list.map((p) => {
     const f = p.first || {};
     const tail = [f.year ? `(${esc(f.year)})` : '', p.series && p.series.started && p.series.name ? `, starts ${esc(p.series.name)}` : ''].join('');
-    return `<p class="pen"><strong>as ${esc(p.name)}:</strong>${f.title ? ` <em>${esc(f.title)}</em> ${tail}` : ''}</p>`;
+    if (!hasRealTitle(f)) {
+      const bits = [f.type, f.year].filter(Boolean).map(esc).join(', ');
+      return `<p class="pen muted">as ${esc(p.name)}${bits ? ` · ${bits}` : ''}</p>`;
+    }
+    return `<p class="pen"><strong>as ${esc(p.name)}:</strong> <em>${esc(f.title)}</em> ${tail}</p>`;
   }).join('')}</div>`;
 }
 
@@ -115,7 +137,7 @@ const unverifiedHTML = (a) => (isUnverified(a)
 const unverifiedChipHTML = (a) => (isUnverified(a)
   ? `<p class="unverified-chip" title="${UNVERIFIED}"><span class="visually-hidden">${UNVERIFIED}</span><span aria-hidden="true" class="chip-inner">${icon.info}Unverified</span></p>` : '');
 
-const toggleLabel = (a, read) => (read ? `${a.name}: read. Tap to untick.` : `Mark ${a.name} as read`);
+const toggleLabel = (a, read) => (read ? `${shown(a)}: read. Tap to untick.` : `Mark ${shown(a)} as read`);
 
 function toggleHTML(a, big = false) {
   const read = isRead(a);
@@ -128,7 +150,7 @@ function toggleHTML(a, big = false) {
 
 function matches(a, q) {
   if (!q) return true;
-  const hay = [a.name, a.debut && a.debut.title, a.debut && a.debut.publishedAs,
+  const hay = [a.name, a.displayName, a.debut && a.debut.title, a.debut && a.debut.publishedAs,
     ...(a.pseudonyms || []).flatMap((p) => [p.name, p.first && p.first.title])].map(fold).join('\n');
   return hay.includes(q);
 }
@@ -156,7 +178,7 @@ function cardHTML(a) {
   const read = isRead(a);
   if (a.status === 'researching' || a.status === 'failed') {
     return `<li class="card" data-slug="${esc(a.slug)}">
-      <h3 class="card-heading"><span class="author">${esc(a.name)}</span></h3>
+      <h3 class="card-heading"><span class="author">${esc(shown(a))}</span></h3>
       ${statusHTML(a)}
     </li>`;
   }
@@ -164,7 +186,7 @@ function cardHTML(a) {
     <h3 class="card-heading">
       <button type="button" class="card-open" data-open="${esc(a.slug)}">
         <span class="stack">
-          <span class="author">${esc(a.name)}</span>
+          <span class="author">${esc(shown(a))}</span>
           <span>
             <span class="title">${esc((a.debut && a.debut.title) || 'Debut not found yet')}</span>
             ${metaHTML(a)}
@@ -243,6 +265,52 @@ function renderList() {
 
 // ---------- Detail screen ----------
 
+// Read stamp: "READ · NOV 27, 2026" (ticks from before dates were kept show just "READ").
+function stampHTML(a, animate = false) {
+  if (!isRead(a)) return '';
+  const at = readAtOf(a);
+  const date = at ? new Date(at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).toUpperCase() : '';
+  return `<span class="stamp${animate ? ' thunk' : ''}" role="img" aria-label="Read${date ? ` on ${date}` : ''}">READ${date ? ` · ${date}` : ''}</span>`;
+}
+
+function factsHTML(a) {
+  const d = a.debut || {};
+  const rows = [];
+  if (d.title) {
+    const bits = [`<span class="fact-title">${esc(d.title)}</span>`];
+    if (d.year) bits.push(`<span>${esc(d.year)}</span>`);
+    let v = bits.join('<span class="dot" aria-hidden="true"> · </span>');
+    if (!isNovel(d.type)) v += ` <span class="pill">${esc(d.type)}</span>`;
+    if (d.publishedAs) v += `<span class="fact-sub">published as ${esc(d.publishedAs)}</span>`;
+    rows.push(['Debut', v]);
+    rows.push(['Series', a.series && a.series.started && a.series.name ? `Starts ${esc(a.series.name)}` : '<span class="muted">Standalone</span>']);
+  }
+  const pens = (a.pseudonyms || []).filter((p) => p && p.name);
+  if (pens.length) {
+    rows.push(['Also wrote as', pens.map((p) => {
+      const f = p.first || {};
+      if (!hasRealTitle(f)) {
+        const bits = [f.type, f.year].filter(Boolean).map(esc).join(', ');
+        return `<span class="fact-line muted">as ${esc(p.name)}${bits ? ` · ${bits}` : ''}</span>`;
+      }
+      const series = p.series && p.series.started && p.series.name ? `, starts ${esc(p.series.name)}` : '';
+      return `<span class="fact-line"><strong>${esc(p.name)}</strong> · <em>${esc(f.title)}</em>${f.year ? ` (${esc(f.year)})` : ''}${series}</span>`;
+    }).join('')]);
+  }
+  const awards = (a.awards || []).filter(Boolean);
+  if (awards.length) rows.push(['Awards', `<span class="gold">${awards.map((w) => `<span class="fact-line">${esc(w)}</span>`).join('')}</span>`]);
+  if (!rows.length) return '';
+  return `<dl class="facts">${rows.map(([k, v]) => `<div class="fact"><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+}
+
+// Neighbours in the list as it's currently sorted and filtered.
+function neighbours(a) {
+  const list = visibleAuthors().filter((x) => x.status !== 'researching' && x.status !== 'failed');
+  const i = list.findIndex((x) => x.slug === a.slug);
+  if (i < 0) return {};
+  return { prev: list[i - 1], next: list[i + 1] };
+}
+
 function renderDetail(a) {
   const d = a.debut || {};
   const sh = a.sheet || {};
@@ -251,27 +319,36 @@ function renderDetail(a) {
     sh.correct === false && sh.title
       ? `<p class="notes">Your spreadsheet had <em>${esc(sh.title)}</em>${sh.year ? ` (${esc(sh.year)})` : ''}.${sh.discrepancy ? ` ${esc(sh.discrepancy)}` : ''}</p>` : '',
   ].join('');
+  const { prev, next } = neighbours(a);
+  const alias = a.displayName && a.displayName !== a.name ? `<p class="real-name">${esc(a.name)}</p>` : '';
   detailView.innerHTML = `
     <div class="detail${isRead(a) ? ' is-read' : ''}">
       <button type="button" class="back" data-action="back">${icon.back}All authors</button>
-      <div class="visuals">
-        <figure id="cover-fig"><div class="cover loading" id="cover" aria-hidden="true"></div></figure>
-        <figure class="photo-fig" id="photo-fig"><div class="photo loading" id="photo" aria-hidden="true"></div></figure>
-      </div>
-      <div class="info">
-        <h1 tabindex="-1">${esc(a.name)}</h1>
-        <div>
-          <p class="title">${esc(d.title || 'Debut not found yet')}</p>
-          ${metaHTML(a, 'Debut, ')}
+      <div class="detail-grid">
+        <div class="visuals">
+          <div class="cover-wrap">
+            <div class="cover loading" id="cover" aria-hidden="true"></div>
+            <div class="photo" id="photo" aria-hidden="true" hidden></div>
+          </div>
         </div>
-        ${seriesHTML(a)}
-        ${pensHTML(a)}
-        ${awardsHTML(a)}
-        ${unverifiedHTML(a)}
-        ${notes}
-        ${a.funFact ? `<aside class="fun-fact">${icon.bulb}<div><p class="fun-label">Did you know?</p><p>${esc(a.funFact)}</p></div></aside>` : ''}
+        <div class="info">
+          <div class="heading-row">
+            <h1 tabindex="-1">${esc(shown(a))}</h1>
+            <span id="stamp-slot">${stampHTML(a)}</span>
+          </div>
+          ${alias}
+          ${d.title ? '' : '<p class="title muted">Debut not found yet</p>'}
+          ${factsHTML(a)}
+          ${isUnverified(a) ? `<p class="unverified">${UNVERIFIED}</p>` : ''}
+          ${notes}
+          ${a.funFact ? `<aside class="margin-note" aria-label="Did you know?"><span class="quote-mark" aria-hidden="true">“</span><p>${esc(a.funFact)}</p></aside>` : ''}
+          ${toggleHTML(a, true)}
+          <nav class="pager" aria-label="Other authors">
+            ${prev ? `<button type="button" class="pager-btn prev" data-open="${esc(prev.slug)}"><span class="pager-dir">‹ Previous author</span><span class="pager-name">${esc(shown(prev))}</span></button>` : '<span></span>'}
+            ${next ? `<button type="button" class="pager-btn next" data-open="${esc(next.slug)}"><span class="pager-dir">Next author ›</span><span class="pager-name">${esc(shown(next))}</span></button>` : '<span></span>'}
+          </nav>
+        </div>
       </div>
-      ${toggleHTML(a, true)}
     </div>`;
   loadImages(a);
 }
@@ -354,12 +431,20 @@ async function findPhoto(a) {
   return img.wikipediaTitle ? null : wikiPhoto(a.name.split(/\s+(?:&|and)\s+/i)[0], true);
 }
 
-function setCaption(figId, text) {
-  const fig = $('#' + figId);
-  if (!fig) return;
-  const old = $('figcaption', fig);
-  if (old) old.remove();
-  if (text) fig.insertAdjacentHTML('beforeend', `<figcaption>${text}</figcaption>`);
+// No cover image: a cloth-bound library edition, colour picked from the title so it's stable.
+const CLOTH = ['#6E2B2B', '#24344D', '#2F4A3A', '#8A6A22', '#3E4650', '#4A3046'];
+function clothColor(title) {
+  let h = 0;
+  for (const ch of String(title || '')) h = (h * 31 + ch.codePointAt(0)) >>> 0;
+  return CLOTH[h % CLOTH.length];
+}
+function clothCoverHTML(a) {
+  return `<span class="cloth-spine"></span>
+    <span class="cloth-body">
+      <span class="cloth-title">${esc((a.debut && a.debut.title) || shown(a))}</span>
+      <span class="cloth-rule"></span>
+      <span class="cloth-author">${esc(shown(a))}</span>
+    </span>`;
 }
 
 function paintCover(a, url) {
@@ -367,13 +452,12 @@ function paintCover(a, url) {
   if (!el) return;
   if (url) {
     el.className = 'cover';
+    el.style.removeProperty('--cloth');
     el.innerHTML = `<img src="${esc(url)}" alt="" referrerpolicy="no-referrer">`;
-    setCaption('cover-fig', '');
   } else {
-    el.className = 'cover fallback';
-    el.innerHTML = `<span class="cover-title">${esc((a.debut && a.debut.title) || '')}</span>
-      <span class="cover-foot">${icon.image}<span>${esc(a.name)}</span></span>`;
-    setCaption('cover-fig', 'No cover found');
+    el.className = 'cover cloth';
+    el.style.setProperty('--cloth', clothColor(a.debut && a.debut.title));
+    el.innerHTML = clothCoverHTML(a);
   }
 }
 
@@ -381,13 +465,11 @@ function paintPhoto(a, url) {
   const el = $('#photo');
   if (!el) return;
   if (url) {
-    el.className = 'photo';
+    el.hidden = false;
     el.innerHTML = `<img src="${esc(url)}" alt="" referrerpolicy="no-referrer">`;
-    setCaption('photo-fig', '');
   } else {
-    el.className = 'photo fallback';
-    el.textContent = initials(a.name);
-    setCaption('photo-fig', 'No photo found');
+    el.hidden = true; // no initials circle: just the cover
+    el.innerHTML = '';
   }
 }
 
@@ -446,8 +528,11 @@ function sessionStorageSet(k, v) { try { sessionStorage.setItem(k, v); } catch {
 let navigatedInApp = false;
 function openAuthor(slug) {
   sessionStorageSet('lastOpened', slug);
+  const hash = `#/author/${encodeURIComponent(slug)}`;
+  // Previous/next replaces the history entry, so "All authors" (and the phone's back gesture) still returns to the list.
+  if (!detailView.hidden) { location.replace(hash); return; }
   navigatedInApp = true;
-  location.hash = `#/author/${encodeURIComponent(slug)}`;
+  location.hash = hash;
 }
 function goBack() {
   if (navigatedInApp) history.back();
@@ -542,7 +627,7 @@ function setAuthors(list) {
     const n = (seen.get(slug) || 0) + 1;
     seen.set(slug, n);
     if (n > 1) slug += `-${n}`;
-    return Object.assign({}, a, { slug, sortKey: surnameKey(a.name) });
+    return Object.assign({}, a, { slug, sortKey: surnameKey(a.displayName || a.name) });
   });
 }
 
@@ -572,9 +657,10 @@ async function refreshFromSheet({ quiet = false } = {}) {
       ({ records } = await api('list'));
     }
     // The sheet is the source of truth for ticks; local ticks not yet saved still win.
-    readMap = {};
-    records.forEach((r) => { readMap[r.name] = !!r.read; });
-    Object.assign(readMap, pendingReads);
+    const next = {};
+    records.forEach((r) => { next[r.name] = readEntryFromSheet(r.name, !!r.read); });
+    Object.entries(pendingReads).forEach(([n, v]) => { next[n] = readEntryFromSheet(n, v); if (v && readMap[n]) next[n] = readMap[n]; });
+    readMap = next;
     store.set(READ_KEY, readMap);
     store.set(RECORDS_KEY, records);
     setAuthors(records);
@@ -754,6 +840,7 @@ function toggleRead(slug) {
     btn.setAttribute('aria-label', toggleLabel(a, read));
     $('.read-label', btn).textContent = read ? 'Read' : 'I’ve read it';
     $('.detail', detailView).classList.toggle('is-read', read);
+    $('#stamp-slot').innerHTML = stampHTML(a, true);
     return;
   }
   // In the list: update the card in place so the tap target doesn't jump,
@@ -806,6 +893,15 @@ function clearSearch() {
 function saveUI() { store.set(UI_KEY, { filter: ui.filter, sort: ui.sort }); }
 
 window.addEventListener('hashchange', route);
+
+// Left/right arrows step through authors on the detail screen (not while typing or in a dialog).
+document.addEventListener('keydown', (e) => {
+  if (detailView.hidden || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+  if (e.target.closest('input, textarea, select, dialog[open]') || document.querySelector('dialog[open]')) return;
+  const btn = $(e.key === 'ArrowLeft' ? '.pager-btn.prev' : '.pager-btn.next', detailView);
+  if (btn) { e.preventDefault(); openAuthor(btn.dataset.open); }
+});
 
 // ---------- Boot ----------
 // Show something immediately (last sheet copy, else the bundled list), then refresh from the sheet.
