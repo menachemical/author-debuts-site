@@ -70,6 +70,7 @@ const icon = {
   info: svg(17, '<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/>'),
   star: svg(26, '<path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6L12 16.7 6.7 19.6l1.1-6L3.4 9.4l6-.8z"/>'),
   search: svg(36, '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>', ' style="stroke-width:1.6"'),
+  bulb: svg(20, '<path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3z"/>'),
   image: svg(22, '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/>', ' style="stroke-width:1.8"'),
 };
 
@@ -246,6 +247,7 @@ function renderDetail(a) {
         ${awardsHTML(a)}
         ${unverifiedHTML(a, false)}
         ${notes}
+        ${a.funFact ? `<aside class="fun-fact">${icon.bulb}<div><p class="fun-label">Did you know?</p><p>${esc(a.funFact)}</p></div></aside>` : ''}
       </div>
       ${toggleHTML(a, true)}
     </div>`;
@@ -435,7 +437,7 @@ function goBack() {
 // One table, shared by the CSV download and the Google Sheet sync, so both always match.
 function exportTable() {
   const header = ['Author', 'Debut title', 'Year', 'Type', 'Published as', 'Started a series', 'Series',
-    'Pen names', 'Awards', 'Notes', 'Confidence', 'Read'];
+    'Pen names', 'Awards', 'Notes', 'Fun fact', 'Confidence', 'Read'];
   // The sheet reads A–Z down the Author column as written (first name first), like her original list.
   const rows = [...authors].sort((x, y) => x.name.localeCompare(y.name, undefined, { sensitivity: 'base' })).map((a) => {
     const d = a.debut || {};
@@ -445,7 +447,7 @@ function exportTable() {
     }).join('; ');
     return [a.name, d.title || '', d.year || '', d.type || '', d.publishedAs || '', a.series && a.series.started ? 'Yes' : 'No',
       a.series && a.series.started ? a.series.name : '', pens, (a.awards || []).join('; '), a.notes || '',
-      a.confidence || '', isRead(a) ? 'Yes' : 'No'];
+      a.funFact || '', a.confidence || '', isRead(a) ? 'Yes' : 'No'];
   });
   return [header, ...rows];
 }

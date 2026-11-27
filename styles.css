@@ -378,3 +378,13 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .advanced { margin-top: 14px; }
 .advanced summary { min-height: 44px; display: flex; align-items: center; color: var(--muted); font-size: 15px; cursor: pointer; }
 .advanced[open] summary { margin-bottom: 6px; }
+
+/* ---------- Fun fact (detail screen only) ---------- */
+
+.fun-fact {
+  margin-top: 4px; display: flex; gap: 12px; align-items: flex-start;
+  padding: 14px 16px; border-radius: 14px; background: var(--chip); color: var(--ink);
+}
+.fun-fact svg { margin-top: 2px; color: var(--gold); }
+.fun-fact p { margin: 0; font-size: 16px; }
+.fun-fact .fun-label { font-weight: 700; margin-bottom: 2px; }
