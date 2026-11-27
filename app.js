@@ -154,15 +154,19 @@ function toggleHTML(a, big = false) {
 
 // ---------- List screen ----------
 
+// Search matches from the START of a word (split on spaces and hyphens), case- and accent-insensitive:
+// "nga" finds Ngaio, not Plantinga. Multi-word queries match consecutive words ("tana fr").
+const searchForm = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  .replace(/[.'’]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 function matches(a, q) {
   if (!q) return true;
-  const hay = [a.name, a.displayName, a.debut && a.debut.title, a.debut && a.debut.publishedAs,
-    ...(a.pseudonyms || []).flatMap((p) => [p.name, p.first && p.first.title])].map(fold).join('\n');
-  return hay.includes(q);
+  const fields = [a.name, a.displayName, a.debut && a.debut.title, a.debut && a.debut.publishedAs,
+    ...(a.pseudonyms || []).flatMap((p) => [p.name, p.first && p.first.title])];
+  return fields.some((f) => { const w = ` ${searchForm(f)}`; return w.includes(` ${q}`); });
 }
 
 function visibleAuthors() {
-  const q = fold(ui.query.trim());
+  const q = searchForm(ui.query);
   const list = authors.filter((a) => matches(a, q)).filter((a) =>
     ui.filter === 'all' ? true : ui.filter === 'read' ? isRead(a) : !isRead(a));
   const byName = (x, y) => x.sortKey.localeCompare(y.sortKey);
@@ -220,19 +224,23 @@ function cardHTML(a) {
   </li>`;
 }
 
-// A–Z sort: a full-width letter heading before each surname initial. Built from the visible list,
-// so a heading never appears without cards under it. Lookups in progress (pinned on top) get none.
+// A–Z sort with an empty search box: one section per surname initial, each with its own grid, so a
+// heading always has a full row. Searching, or sorting by year, shows one plain grid without headings.
+// Built from the visible list, so no heading is ever empty. Lookups in progress sit on top, ungrouped.
 const letterOf = (a) => { const c = (a.sortKey || '').charAt(0).toUpperCase(); return /[A-Z]/.test(c) ? c : '#'; };
-function withLetterHeadings(list) {
-  if (ui.sort !== 'author') return list.map(cardHTML).join('');
-  let last = null;
-  return list.map((a) => {
-    if (a.status === 'researching' || a.status === 'failed') return cardHTML(a);
-    const letter = letterOf(a);
-    const head = letter !== last ? `<li class="letter"><h2>${letter}</h2></li>` : '';
-    last = letter;
-    return head + cardHTML(a);
-  }).join('');
+const grid = (items) => `<ul class="card-grid">${items.map(cardHTML).join('')}</ul>`;
+function listHTML(list) {
+  if (!list.length) return '';
+  if (ui.sort !== 'author' || ui.query.trim()) return grid(list);
+  const pending = list.filter((a) => a.status === 'researching' || a.status === 'failed');
+  const groups = [];
+  list.filter((a) => !pending.includes(a)).forEach((a) => {
+    const l = letterOf(a);
+    if (!groups.length || groups[groups.length - 1].letter !== l) groups.push({ letter: l, items: [] });
+    groups[groups.length - 1].items.push(a);
+  });
+  return (pending.length ? grid(pending) : '') + groups.map((g) =>
+    `<section class="letter-group" aria-labelledby="letter-${g.letter}"><h2 class="letter" id="letter-${g.letter}">${g.letter}</h2>${grid(g.items)}</section>`).join('');
 }
 
 function renderProgress() {
@@ -249,7 +257,7 @@ function renderProgress() {
 function renderList() {
   const { total, done } = renderProgress();
   const list = visibleAuthors();
-  $('#cards').innerHTML = withLetterHeadings(list);
+  $('#cards').innerHTML = listHTML(list);
 
   $('#banner').innerHTML = total > 0 && done === total && !ui.query
     ? `<section class="banner" role="status"><span class="banner-icon">${icon.star}</span><div><h2>All done!</h2><p>You’ve read every debut on the list.</p></div></section>`

@@ -466,10 +466,11 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 
 /* ================= List: rows on phones, cover grid on laptops ================= */
 
-.cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; align-items: start; }
+.card-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; align-items: start; }
+.card-grid .item:first-child { border-top: 1px solid var(--border); }
+.list > .card-grid + .letter-group, .letter-group + .letter-group { margin-top: 22px; }
 
 .item { position: relative; display: flex; align-items: center; gap: 4px; padding: 12px 0; border-bottom: 1px solid var(--border); }
-.letter + .item { border-top: 1px solid var(--border); }
 .item-open {
   flex: 1; min-width: 0; display: flex; align-items: flex-start; gap: 14px;
   padding: 0; margin: 0; background: none; border: 0; color: inherit; text-align: left;
@@ -506,7 +507,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
   border-radius: 2px 4px 4px 2px; background: var(--cloth, #24344D);
   box-shadow: 0 1px 2px rgba(0,0,0,.14), 0 4px 10px rgba(0,0,0,.12);
 }
-.thumb-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; background: var(--cloth); }
+.thumb-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; } /* transparent while loading, so the cloth cover shows through */
 .thumb-cloth { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 0 8px 0 14px; }
 .t-spine { position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: rgba(0,0,0,.28); }
 .t-rule { display: block; height: 1px; background: rgba(243,235,221,.6); }
@@ -514,9 +515,10 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 
 /* Laptop: cover grid */
 @media (min-width: 900px) {
-  .cards { max-width: 1120px; margin: 0 auto; width: 100%; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: 22px; row-gap: 32px; }
-  .letter { padding-top: 6px; }
-  .letter + .item { border-top: 0; }
+  .list { max-width: 1120px; margin: 0 auto; width: 100%; }
+  .card-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: 22px; row-gap: 32px; }
+  .card-grid .item:first-child { border-top: 0; }
+  .list > .card-grid + .letter-group, .letter-group + .letter-group { margin-top: 36px; }
   .item { display: block; padding: 0; border: 0; }
   .item-open { flex-direction: column; gap: 10px; width: 100%; }
   .item .thumb { width: 100%; height: auto; aspect-ratio: 2 / 3; box-shadow: 0 1px 2px rgba(0,0,0,.14), 0 8px 18px rgba(0,0,0,.14); }
@@ -549,13 +551,10 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
   .item-open:hover .author { text-decoration: underline; text-underline-offset: 3px; }
 }
 
-/* ---------- Letter headings (A–Z sort), spanning the full width ---------- */
+/* ---------- Letter headings (A–Z sort): each starts its own section ---------- */
 
-.letter { grid-column: 1 / -1; list-style: none; padding: 22px 2px 8px; }
-.letter:first-child { padding-top: 0; }
-.letter h2 { margin: 0; font-family: var(--serif); font-weight: 600; font-size: 28px; line-height: 1.1; color: var(--muted); }
+.letter { margin: 0 0 10px; padding: 0 2px; font-family: var(--serif); font-weight: 600; font-size: 28px; line-height: 1.1; color: var(--muted); }
 @media (min-width: 900px) {
-  .letter { padding: 8px 2px 0; }
-  .letter:first-child { padding-top: 0; }
+  .letter { margin-bottom: 14px; }
   .t-title { padding-right: 30px; } /* clear of the check badge */
 }
