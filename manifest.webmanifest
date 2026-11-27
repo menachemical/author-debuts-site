@@ -1,6 +1,6 @@
 {
-  "name": "Author Debuts",
-  "short_name": "Debuts",
+  "name": "Mom’s Author Debut Tracker",
+  "short_name": "Debut Tracker",
   "description": "Each author's debut book, the year, and whether it started a series.",
   "start_url": "./",
   "scope": "./",

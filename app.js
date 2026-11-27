@@ -491,7 +491,7 @@ function route() {
     detailView.hidden = false;
     detailView.dataset.slug = a.slug;
     renderDetail(a);
-    document.title = `${a.name} · Author Debuts`;
+    document.title = `${shown(a)} · Mom’s Author Debut Tracker`;
     window.scrollTo(0, 0);
     const heading = $('h1', detailView);
     if (heading) heading.focus({ preventScroll: true });
@@ -501,7 +501,7 @@ function route() {
     detailView.innerHTML = '';
     delete detailView.dataset.slug;
     listView.hidden = false;
-    document.title = 'Author Debuts';
+    document.title = 'Mom’s Author Debut Tracker';
     renderList();
     if (fromDetail) {
       window.scrollTo(0, listScrollY);
