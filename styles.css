@@ -130,7 +130,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 
 .cards {
   list-style: none; margin: 0; padding: 0;
-  display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 14px; align-items: start;
+  display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 14px; align-items: stretch;
 }
 
 .card {
@@ -169,6 +169,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .unverified { font-style: italic; color: var(--muted); }
 .unverified svg { margin-top: 3px; }
 
+.card-foot { margin-top: auto; display: flex; flex-direction: column; gap: 10px; }
 .divider { border-top: 1px solid var(--border); margin-top: 2px; }
 .is-read .divider { border-color: var(--border-read); }
 
@@ -388,3 +389,15 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .fun-fact svg { margin-top: 2px; color: var(--gold); }
 .fun-fact p { margin: 0; font-size: 16px; }
 .fun-fact .fun-label { font-weight: 700; margin-bottom: 2px; }
+
+/* ---------- Letter headings (A–Z sort) ---------- */
+
+.letter { grid-column: 1 / -1; list-style: none; padding: 14px 2px 0; }
+.letter:first-child { padding-top: 0; }
+.letter h2 { margin: 0; font-family: var(--serif); font-weight: 600; font-size: 28px; line-height: 1.1; color: var(--muted); }
+
+/* ---------- Compact unverified marker on cards ---------- */
+
+.unverified-chip { margin: 0; font-size: 15px; color: var(--muted); }
+.unverified-chip .chip-inner { display: inline-flex; align-items: center; gap: 6px; }
+.unverified-chip svg { width: 15px; height: 15px; }

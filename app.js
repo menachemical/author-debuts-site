@@ -107,8 +107,13 @@ function metaHTML(a, prefix = '') {
   return bits.length ? `<span class="meta">${bits.join('')}</span>` : '';
 }
 
-const unverifiedHTML = (a, withIcon = true) => (a.confidence && a.confidence !== 'high')
-  ? `<p class="unverified">${withIcon ? icon.info : ''}<span>Not yet verified. Worth a double-check.</span></p>` : '';
+const UNVERIFIED = 'Not yet verified. Worth a double-check.';
+const isUnverified = (a) => a.confidence && a.confidence !== 'high';
+// Cards get a compact marker (it appears on many cards); the detail screen gets the full sentence.
+const unverifiedHTML = (a) => (isUnverified(a)
+  ? `<p class="unverified">${UNVERIFIED}</p>` : '');
+const unverifiedChipHTML = (a) => (isUnverified(a)
+  ? `<p class="unverified-chip" title="${UNVERIFIED}"><span class="visually-hidden">${UNVERIFIED}</span><span aria-hidden="true" class="chip-inner">${icon.info}Unverified</span></p>` : '');
 
 const toggleLabel = (a, read) => (read ? `${a.name}: read. Tap to untick.` : `Mark ${a.name} as read`);
 
@@ -151,12 +156,12 @@ function cardHTML(a) {
   const read = isRead(a);
   if (a.status === 'researching' || a.status === 'failed') {
     return `<li class="card" data-slug="${esc(a.slug)}">
-      <h2 class="card-heading"><span class="author">${esc(a.name)}</span></h2>
+      <h3 class="card-heading"><span class="author">${esc(a.name)}</span></h3>
       ${statusHTML(a)}
     </li>`;
   }
   return `<li class="card${read ? ' is-read' : ''}" data-slug="${esc(a.slug)}">
-    <h2 class="card-heading">
+    <h3 class="card-heading">
       <button type="button" class="card-open" data-open="${esc(a.slug)}">
         <span class="stack">
           <span class="author">${esc(a.name)}</span>
@@ -167,14 +172,31 @@ function cardHTML(a) {
         </span>
         ${icon.chevron}
       </button>
-    </h2>
+    </h3>
     ${seriesHTML(a)}
     ${pensHTML(a)}
     ${awardsHTML(a)}
-    ${unverifiedHTML(a)}
-    <div class="divider"></div>
-    ${toggleHTML(a)}
+    ${unverifiedChipHTML(a)}
+    <div class="card-foot">
+      <div class="divider"></div>
+      ${toggleHTML(a)}
+    </div>
   </li>`;
+}
+
+// A–Z sort: a full-width letter heading before each surname initial. Built from the visible list,
+// so a heading never appears without cards under it. Lookups in progress (pinned on top) get none.
+const letterOf = (a) => { const c = (a.sortKey || '').charAt(0).toUpperCase(); return /[A-Z]/.test(c) ? c : '#'; };
+function withLetterHeadings(list) {
+  if (ui.sort !== 'author') return list.map(cardHTML).join('');
+  let last = null;
+  return list.map((a) => {
+    if (a.status === 'researching' || a.status === 'failed') return cardHTML(a);
+    const letter = letterOf(a);
+    const head = letter !== last ? `<li class="letter"><h2>${letter}</h2></li>` : '';
+    last = letter;
+    return head + cardHTML(a);
+  }).join('');
 }
 
 function renderProgress() {
@@ -191,7 +213,7 @@ function renderProgress() {
 function renderList() {
   const { total, done } = renderProgress();
   const list = visibleAuthors();
-  $('#cards').innerHTML = list.map(cardHTML).join('');
+  $('#cards').innerHTML = withLetterHeadings(list);
 
   $('#banner').innerHTML = total > 0 && done === total && !ui.query
     ? `<section class="banner" role="status"><span class="banner-icon">${icon.star}</span><div><h2>All done!</h2><p>You’ve read every debut on the list.</p></div></section>`
@@ -245,7 +267,7 @@ function renderDetail(a) {
         ${seriesHTML(a)}
         ${pensHTML(a)}
         ${awardsHTML(a)}
-        ${unverifiedHTML(a, false)}
+        ${unverifiedHTML(a)}
         ${notes}
         ${a.funFact ? `<aside class="fun-fact">${icon.bulb}<div><p class="fun-label">Did you know?</p><p>${esc(a.funFact)}</p></div></aside>` : ''}
       </div>
