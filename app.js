@@ -29,7 +29,7 @@ function migrateReads(map) {
   Object.entries(map || {}).forEach(([k, v]) => { out[k] = typeof v === 'object' && v ? v : { read: !!v }; });
   return out;
 }
-const ui = Object.assign({ filter: 'all', sort: 'author', query: '' }, store.get(UI_KEY, {}), { query: '' });
+const ui = Object.assign({ filter: 'all', sort: 'author', view: 'covers', query: '' }, store.get(UI_KEY, {}), { query: '' });
 let listScrollY = 0;
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -198,7 +198,41 @@ function coverThumbHTML(a) {
   </span>`;
 }
 
+// The earlier text card: series, pen names, awards and the read toggle on the card.
+function textCardHTML(a) {
+  const read = isRead(a);
+  if (a.status === 'researching' || a.status === 'failed') {
+    return `<li class="card" data-slug="${esc(a.slug)}">
+      <h3 class="card-heading"><span class="author">${esc(shown(a))}</span></h3>
+      ${statusHTML(a)}
+    </li>`;
+  }
+  return `<li class="card${read ? ' is-read' : ''}" data-slug="${esc(a.slug)}">
+    <h3 class="card-heading">
+      <button type="button" class="card-open" data-open="${esc(a.slug)}">
+        <span class="stack">
+          <span class="author">${esc(shown(a))}</span>
+          <span>
+            <span class="title">${esc((a.debut && a.debut.title) || 'Debut not found yet')}</span>
+            ${metaHTML(a)}
+          </span>
+        </span>
+        ${icon.chevron}
+      </button>
+    </h3>
+    ${seriesHTML(a)}
+    ${pensHTML(a)}
+    ${awardsHTML(a)}
+    ${unverifiedChipHTML(a)}
+    <div class="card-foot">
+      <div class="divider"></div>
+      ${toggleHTML(a)}
+    </div>
+  </li>`;
+}
+
 function cardHTML(a) {
+  if (ui.view === 'cards') return textCardHTML(a);
   const read = isRead(a);
   const d = a.debut || {};
   if (a.status === 'researching' || a.status === 'failed') {
@@ -257,6 +291,7 @@ function renderProgress() {
 function renderList() {
   const { total, done } = renderProgress();
   const list = visibleAuthors();
+  $('#cards').className = `list view-${ui.view}`;
   $('#cards').innerHTML = listHTML(list);
 
   $('#banner').innerHTML = total > 0 && done === total && !ui.query
@@ -839,6 +874,7 @@ function toggleMenu(open) {
   const menu = $('#menu');
   const show = open ?? menu.hidden;
   $('#sheet-link').hidden = !connected() || (backend.url !== DEFAULT_BACKEND_URL);
+  $('#view-label').textContent = ui.view === 'cards' ? 'Show as book covers' : 'Show as text cards';
   menu.hidden = !show;
   btn.setAttribute('aria-expanded', String(show));
   if (show) $('button, a:not([hidden])', menu).focus();
@@ -869,12 +905,12 @@ function toggleRead(slug) {
   // In the list: update the card in place so the tap target doesn't jump,
   // unless the current filter means the card should now leave the list.
   if (ui.filter !== 'all') { renderList(); return; }
-  const card = $(`.item[data-slug="${CSS.escape(slug)}"]`);
+  const card = $(`#cards li[data-slug="${CSS.escape(slug)}"]`);
   if (!card) { renderList(); return; }
   const tmp = document.createElement('div');
   tmp.innerHTML = cardHTML(a);
   card.replaceWith(tmp.firstElementChild);
-  const fresh = $(`.item[data-slug="${CSS.escape(slug)}"] [data-read]`);
+  const fresh = $(`#cards li[data-slug="${CSS.escape(slug)}"] [data-read]`);
   if (fresh) fresh.focus({ preventScroll: true });
   renderProgress();
   const total = authors.length;
@@ -898,6 +934,7 @@ document.addEventListener('click', (e) => {
   else if (act === 'menu') toggleMenu();
   else if (act === 'refresh') { toggleMenu(false); connected() ? refreshFromSheet() : openSettings(); }
   else if (act === 'export') { toggleMenu(false); exportCSV(); }
+  else if (act === 'view') { toggleMenu(false); ui.view = ui.view === 'cards' ? 'covers' : 'cards'; saveUI(); renderList(); }
   else if (act === 'settings') { toggleMenu(false); openSettings(); }
   else if (act === 'disconnect') disconnect();
   else if (act === 'close-dialog') t.closest('dialog').close();
@@ -914,7 +951,7 @@ function clearSearch() {
   renderList();
   searchInput.focus();
 }
-function saveUI() { store.set(UI_KEY, { filter: ui.filter, sort: ui.sort }); }
+function saveUI() { store.set(UI_KEY, { filter: ui.filter, sort: ui.sort, view: ui.view }); }
 
 window.addEventListener('hashchange', route);
 document.addEventListener('error', (e) => { if (e.target.matches && e.target.matches('img.thumb-img')) e.target.remove(); }, true);

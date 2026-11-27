@@ -558,3 +558,16 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
   .letter { margin-bottom: 14px; }
   .t-title { padding-right: 30px; } /* clear of the check badge */
 }
+
+/* ================= Text-card view (menu: "Show as text cards") ================= */
+
+.view-cards .card-grid { gap: 14px; align-items: stretch; grid-template-columns: minmax(0, 1fr); }
+.view-cards .card-grid .card { height: 100%; }
+@media (min-width: 640px) { .view-cards .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 960px) { .view-cards .card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 14px; row-gap: 14px; } }
+.view-cards { max-width: none; }
+.view-cards .letter-group + .letter-group, .view-cards > .card-grid + .letter-group { margin-top: 26px; }
+
+.unverified-chip { margin: 0; font-size: 15px; color: var(--muted); }
+.unverified-chip .chip-inner { display: inline-flex; align-items: center; gap: 6px; }
+.unverified-chip svg { width: 15px; height: 15px; }
