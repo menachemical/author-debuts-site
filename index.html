@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
   <!-- List screen -->
@@ -45,7 +45,7 @@
               </button>
               <button type="button" data-action="settings">
                 <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></svg>
-                Google Sheet settings
+                Connect / sheet settings
               </button>
             </div>
           </div>
@@ -88,18 +88,21 @@
     <div id="empty"></div>
 
     <footer class="app-footer">
-      <p class="footnote">Without a Google Sheet, ticks are saved on this phone only. Clearing Safari’s website data erases them, so connect a Google Sheet (⋯ menu) to keep them safe.</p>
+      <p class="footnote">Without a Google Sheet, ticks are saved on this phone only. Clearing Safari’s website data erases them, so connect (⋯ menu) to keep them safe in the family sheet.</p>
     </footer>
   </main>
 
   <dialog id="sheet-dialog" class="sheet-dialog" aria-labelledby="sheet-title">
     <form id="sheet-form" method="dialog" novalidate>
-      <h2 id="sheet-title">Connect your Google Sheet</h2>
-      <p>The sheet keeps the list, new authors and your ticks, so they’re safe even if this phone’s data is cleared. You only do this once per device.</p>
-      <label for="sheet-url">Sheet link</label>
-      <input id="sheet-url" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec">
-      <label for="sheet-pass" class="second">Passcode</label>
+      <h2 id="sheet-title">Connect</h2>
+      <p>Enter the passcode to keep your list, ticks and new authors in the family Google Sheet. You only do this once on each device.</p>
+      <label for="sheet-pass">Passcode</label>
       <input id="sheet-pass" type="password" autocomplete="current-password">
+      <details id="sheet-advanced" class="advanced">
+        <summary>Use a different sheet</summary>
+        <label for="sheet-url">Sheet link</label>
+        <input id="sheet-url" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec">
+      </details>
       <p id="sheet-error" class="field-error" role="alert" hidden></p>
       <div class="dialog-actions">
         <button type="button" id="sheet-disconnect" class="link-btn" data-action="disconnect" hidden>Disconnect</button>
@@ -128,6 +131,6 @@
   <!-- Detail screen -->
   <main id="detail-view" class="view" hidden aria-live="polite"></main>
 
-  <script src="app.js?v=8"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>

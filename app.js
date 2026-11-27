@@ -466,7 +466,7 @@ function exportCSV() {
 }
 
 // ---------- Google Sheet backend ----------
-// The sheet is the database (tools/google-sheet-sync.gs). Its link and passcode are entered once and
+// The sheet is the database (tools/apps-script/google-sheet-sync.gs). Its link and passcode are entered once and
 // kept on this device only, never in the code, because the site itself is public.
 // Without a connection the app still works from authors.json with ticks saved on the device.
 
@@ -474,6 +474,8 @@ const BACKEND_KEY = 'authorDebuts.backend.v1';     // { url, passcode }
 const RECORDS_KEY = 'authorDebuts.records.v1';     // last list received from the sheet (offline copy)
 const PENDING_KEY = 'authorDebuts.pendingReads.v1'; // { "<name>": true|false } ticks not yet saved to the sheet
 const SHEET_URL_RE = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/;
+// The family sheet's backend. Not a secret: every request also needs the passcode.
+const DEFAULT_BACKEND_URL = 'https://script.google.com/macros/s/AKfycbw7NgwzboYl7AHYHfdldYyfsQmy0Uc2uHI32-hv1VTHESLrZsSkCiYDnsTYETKQBkzSdQ/exec';
 
 let backend = store.get(BACKEND_KEY, null);
 let pendingReads = store.get(PENDING_KEY, {});
@@ -582,13 +584,14 @@ window.addEventListener('online', () => refreshFromSheet({ quiet: true }));
 
 function openSettings(afterSave) {
   const dlg = $('#sheet-dialog');
-  $('#sheet-url').value = (backend && backend.url) || '';
+  $('#sheet-url').value = (backend && backend.url) || DEFAULT_BACKEND_URL;
+  $('#sheet-advanced').open = !!(backend && backend.url && backend.url !== DEFAULT_BACKEND_URL);
   $('#sheet-pass').value = (backend && backend.passcode) || '';
   $('#sheet-error').hidden = true;
   $('#sheet-disconnect').hidden = !connected();
   dlg.dataset.after = afterSave || '';
   dlg.showModal();
-  ($('#sheet-url').value ? $('#sheet-pass') : $('#sheet-url')).focus();
+  $('#sheet-pass').focus();
 }
 
 $('#sheet-form').addEventListener('submit', async (e) => {

@@ -374,3 +374,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 3s; } }
 .outline-btn.small { align-self: flex-start; margin: 0 0 10px; min-height: 44px; padding: 0 16px; font-size: 16px; }
+
+.advanced { margin-top: 14px; }
+.advanced summary { min-height: 44px; display: flex; align-items: center; color: var(--muted); font-size: 15px; cursor: pointer; }
+.advanced[open] summary { margin-bottom: 6px; }
