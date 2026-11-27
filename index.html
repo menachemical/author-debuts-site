@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
   <!-- List screen -->
@@ -26,13 +26,29 @@
       <div class="title-row">
         <h1 id="app-title">Author Debuts</h1>
         <div class="header-actions">
-          <button type="button" id="sync" class="head-btn" title="Update your Google Sheet to match this list">
-            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></svg>
-            <span>Sync</span>
+          <button type="button" class="head-btn" data-action="add">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            <span>Add</span>
           </button>
-          <button type="button" id="export" class="head-btn icon-only" aria-label="Download list as CSV" title="Download list as CSV">
-            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
-          </button>
+          <div class="menu-wrap">
+            <button type="button" id="menu-btn" class="head-btn icon-only" data-action="menu" aria-label="More options" aria-haspopup="true" aria-expanded="false">
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg>
+            </button>
+            <div id="menu" class="menu" hidden>
+              <button type="button" data-action="refresh">
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+                Refresh from Google Sheet
+              </button>
+              <button type="button" data-action="export">
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+                Download list (CSV)
+              </button>
+              <button type="button" data-action="settings">
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></svg>
+                Google Sheet settings
+              </button>
+            </div>
+          </div>
         </div>
       </div>
       <p id="sync-status" class="sync-status" role="status" aria-live="polite"></p>
@@ -72,20 +88,39 @@
     <div id="empty"></div>
 
     <footer class="app-footer">
-      <p class="footnote">Ticks are saved on this phone only. Clearing Safari’s website data erases them, so tap <strong>Sync</strong> (or the download button) at the top now and then to keep a copy.</p>
+      <p class="footnote">Without a Google Sheet, ticks are saved on this phone only. Clearing Safari’s website data erases them, so connect a Google Sheet (⋯ menu) to keep them safe.</p>
     </footer>
   </main>
 
   <dialog id="sheet-dialog" class="sheet-dialog" aria-labelledby="sheet-title">
-    <form id="sheet-form" method="dialog">
+    <form id="sheet-form" method="dialog" novalidate>
       <h2 id="sheet-title">Connect your Google Sheet</h2>
-      <p>Paste the web app link from your sheet’s <strong>Extensions → Apps Script → Deploy</strong>. It starts with <code>https://script.google.com/</code>. You only do this once on this phone.</p>
+      <p>The sheet keeps the list, new authors and your ticks, so they’re safe even if this phone’s data is cleared. You only do this once per device.</p>
       <label for="sheet-url">Sheet link</label>
       <input id="sheet-url" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec">
-      <p id="sheet-url-error" class="field-error" hidden>That doesn’t look like an Apps Script link. It should start with https://script.google.com/</p>
+      <label for="sheet-pass" class="second">Passcode</label>
+      <input id="sheet-pass" type="password" autocomplete="current-password">
+      <p id="sheet-error" class="field-error" role="alert" hidden></p>
       <div class="dialog-actions">
-        <button type="button" id="sheet-cancel" class="outline-btn">Cancel</button>
-        <button type="submit" class="solid-btn">Save and sync</button>
+        <button type="button" id="sheet-disconnect" class="link-btn" data-action="disconnect" hidden>Disconnect</button>
+        <button type="button" class="outline-btn" data-action="close-dialog">Cancel</button>
+        <button type="submit" id="sheet-save" class="solid-btn">Connect</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="add-dialog" class="sheet-dialog" aria-labelledby="add-title">
+    <form id="add-form" method="dialog" novalidate>
+      <h2 id="add-title">Add an author</h2>
+      <p>We’ll look up their debut, the year, any series and pen names. It takes a minute or two.</p>
+      <label for="add-name">Author’s name</label>
+      <input id="add-name" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="e.g. Louise Penny">
+      <label for="add-hint" class="second">One of their books <span class="optional">(optional)</span></label>
+      <input id="add-hint" type="text" autocomplete="off" placeholder="Helps find the right person">
+      <p id="add-error" class="field-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="outline-btn" data-action="close-dialog">Cancel</button>
+        <button type="submit" class="solid-btn">Look it up</button>
       </div>
     </form>
   </dialog>
@@ -93,6 +128,6 @@
   <!-- Detail screen -->
   <main id="detail-view" class="view" hidden aria-live="polite"></main>
 
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>

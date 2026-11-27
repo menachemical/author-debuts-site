@@ -52,7 +52,7 @@ const initials = (name) => String(name).split(/\s+(?:&|and)\s+/i)[0].replace(/[^
 
 const isRead = (a) => (a.name in readMap ? !!readMap[a.name] : !!a.read);
 
-function setRead(a, value) {
+function setRead(a, value) { // local copy; saveReadToSheet() sends it on
   readMap[a.name] = value;
   store.set(READ_KEY, readMap);
 }
@@ -132,14 +132,28 @@ function visibleAuthors() {
   const list = authors.filter((a) => matches(a, q)).filter((a) =>
     ui.filter === 'all' ? true : ui.filter === 'read' ? isRead(a) : !isRead(a));
   const byName = (x, y) => x.sortKey.localeCompare(y.sortKey);
-  list.sort(ui.sort === 'year'
-    ? (x, y) => ((x.debut && x.debut.year) || 9999) - ((y.debut && y.debut.year) || 9999) || byName(x, y)
-    : byName);
+  const pinned = (a) => (a.status === 'researching' || a.status === 'failed' ? 0 : 1); // lookups in progress stay on top
+  list.sort((x, y) => pinned(x) - pinned(y) || (ui.sort === 'year'
+    ? ((x.debut && x.debut.year) || 9999) - ((y.debut && y.debut.year) || 9999) || byName(x, y)
+    : byName(x, y)));
   return list;
+}
+
+function statusHTML(a) {
+  if (a.status === 'researching') return `<p class="researching"><span class="spinner" aria-hidden="true"></span>Looking this up…</p>`;
+  if (a.status === 'failed') return `<p class="unverified">${icon.info}<span>Couldn’t find details yet.</span></p>
+    <button type="button" class="outline-btn small" data-retry="${esc(a.name)}">Try again</button>`;
+  return '';
 }
 
 function cardHTML(a) {
   const read = isRead(a);
+  if (a.status === 'researching' || a.status === 'failed') {
+    return `<li class="card" data-slug="${esc(a.slug)}">
+      <h2 class="card-heading"><span class="author">${esc(a.name)}</span></h2>
+      ${statusHTML(a)}
+    </li>`;
+  }
   return `<li class="card${read ? ' is-read' : ''}" data-slug="${esc(a.slug)}">
     <h2 class="card-heading">
       <button type="button" class="card-open" data-open="${esc(a.slug)}">
@@ -451,52 +465,252 @@ function exportCSV() {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-// ---------- Google Sheet sync ----------
-// The sheet side is tools/google-sheet-sync.gs, deployed from the sheet as a web app.
-// Its URL is pasted once and kept on this device only (never in the code, since the site is public).
+// ---------- Google Sheet backend ----------
+// The sheet is the database (tools/google-sheet-sync.gs). Its link and passcode are entered once and
+// kept on this device only, never in the code, because the site itself is public.
+// Without a connection the app still works from authors.json with ticks saved on the device.
 
-const SHEET_KEY = 'authorDebuts.sheetUrl.v1';
-const SHEET_URL_RE = /^https:\/\/script\.google(usercontent)?\.com\/.+/;
+const BACKEND_KEY = 'authorDebuts.backend.v1';     // { url, passcode }
+const RECORDS_KEY = 'authorDebuts.records.v1';     // last list received from the sheet (offline copy)
+const PENDING_KEY = 'authorDebuts.pendingReads.v1'; // { "<name>": true|false } ticks not yet saved to the sheet
+const SHEET_URL_RE = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/;
 
-function setSyncStatus(text, isError = false, withChange = false) {
-  const el = $('#sync-status');
-  el.innerHTML = esc(text) + (withChange ? ' <button type="button" id="sheet-change" class="link-btn">Change sheet</button>' : '');
-  el.classList.toggle('is-error', isError);
+let backend = store.get(BACKEND_KEY, null);
+let pendingReads = store.get(PENDING_KEY, {});
+const connected = () => !!(backend && backend.url && backend.passcode);
+
+class BackendError extends Error {
+  constructor(message, code) { super(message); this.code = code; }
 }
 
-function openSheetSetup() {
-  const dlg = $('#sheet-dialog');
-  $('#sheet-url').value = store.get(SHEET_KEY, '') || '';
-  $('#sheet-url-error').hidden = true;
-  dlg.showModal();
-  $('#sheet-url').focus();
-}
-
-async function syncSheet() {
-  const url = store.get(SHEET_KEY, '');
-  if (!url) { openSheetSetup(); return; }
-  const btn = $('#sync');
-  btn.disabled = true;
-  setSyncStatus('Updating your Google Sheet…');
+async function api(action, data = {}) {
+  let res;
   try {
     // text/plain keeps this a "simple" request, which Apps Script accepts without a CORS preflight.
-    const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ rows: exportTable() }) });
-    const out = await res.json().catch(() => null);
-    if (!res.ok || !out || !out.ok) throw new Error((out && out.error) || `HTTP ${res.status}`);
-    const when = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-    setSyncStatus(`Sheet updated at ${when}.`, false, true);
+    res = await fetch(backend.url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(Object.assign({ action, passcode: backend.passcode }, data)),
+    });
   } catch (err) {
-    // A rejected fetch (TypeError) means the browser never got a readable answer: usually the
-    // deployment isn't set to "Anyone", so Google answered with a sign-in page instead.
-    const why = err instanceof TypeError
-      ? 'Google didn’t let the app in. Make sure the deployment’s “Who has access” is set to Anyone.'
-      : `Google said: ${err.message}`;
-    console.error('Sheet sync failed:', err);
-    setSyncStatus(`Couldn’t update the Google Sheet. ${why}`, true, true);
-  } finally {
-    btn.disabled = false;
+    throw new BackendError(navigator.onLine === false
+      ? 'You’re offline.'
+      : 'Google didn’t let the app in. Check the deployment’s “Who has access” is set to Anyone.', 'network');
+  }
+  const out = await res.json().catch(() => null);
+  if (!out) throw new BackendError(`Unexpected answer from Google (HTTP ${res.status}).`, 'http');
+  if (!out.ok) throw new BackendError(out.error || 'Something went wrong.', out.code);
+  return out;
+}
+
+function setStatus(text, kind = 'ok', withSettings = false) {
+  const el = $('#sync-status');
+  el.innerHTML = esc(text) + (withSettings ? ' <button type="button" data-action="settings" class="link-btn">Sheet settings</button>' : '');
+  el.className = `sync-status${kind === 'error' ? ' is-error' : ''}`;
+}
+
+function setAuthors(list) {
+  const seen = new Map();
+  authors = (Array.isArray(list) ? list : []).filter((a) => a && a.name).map((a) => {
+    let slug = slugify(a.name) || 'author';
+    const n = (seen.get(slug) || 0) + 1;
+    seen.set(slug, n);
+    if (n > 1) slug += `-${n}`;
+    return Object.assign({}, a, { slug, sortKey: surnameKey(a.name) });
+  });
+}
+
+function rerender() {
+  if (!detailView.hidden) {
+    const slug = detailView.dataset.slug;
+    if (authors.some((x) => x.slug === slug)) { renderProgress(); return; }
+  }
+  route();
+}
+
+// Pull the list from the sheet. First connection: copy this device's list and ticks into the empty sheet.
+async function refreshFromSheet({ quiet = false } = {}) {
+  if (!connected()) return;
+  if (!quiet) setStatus('Checking your Google Sheet…');
+  try {
+    await flushPendingReads();
+    let { records } = await api('list');
+    if (!records.length) {
+      setStatus('Copying your list into the Google Sheet (first time only)…');
+      const seedList = authors.map((a) => {
+        const r = Object.assign({}, a, { read: isRead(a) });
+        delete r.slug; delete r.sortKey;
+        return r;
+      });
+      await api('seed', { records: seedList });
+      ({ records } = await api('list'));
+    }
+    // The sheet is the source of truth for ticks; local ticks not yet saved still win.
+    readMap = {};
+    records.forEach((r) => { readMap[r.name] = !!r.read; });
+    Object.assign(readMap, pendingReads);
+    store.set(READ_KEY, readMap);
+    store.set(RECORDS_KEY, records);
+    setAuthors(records);
+    rerender();
+    setStatus(quiet ? '' : `Up to date with your Google Sheet (${records.length} authors).`);
+    resumeResearching();
+  } catch (err) {
+    setStatus(`Couldn’t reach your Google Sheet. ${err.message}`, 'error', err.code === 'passcode' || err.code === 'http');
   }
 }
+
+async function flushPendingReads() {
+  if (!connected()) return;
+  for (const [name, read] of Object.entries(pendingReads)) {
+    await api('setRead', { name, read });
+    delete pendingReads[name];
+    store.set(PENDING_KEY, pendingReads);
+  }
+}
+
+function saveReadToSheet(name, read) {
+  if (!connected()) return;
+  pendingReads[name] = read;
+  store.set(PENDING_KEY, pendingReads);
+  flushPendingReads().catch((err) => setStatus(`Tick saved on this phone; will reach the sheet later. (${err.message})`, 'error'));
+}
+
+window.addEventListener('online', () => refreshFromSheet({ quiet: true }));
+
+// ----- Settings dialog (link + passcode)
+
+function openSettings(afterSave) {
+  const dlg = $('#sheet-dialog');
+  $('#sheet-url').value = (backend && backend.url) || '';
+  $('#sheet-pass').value = (backend && backend.passcode) || '';
+  $('#sheet-error').hidden = true;
+  $('#sheet-disconnect').hidden = !connected();
+  dlg.dataset.after = afterSave || '';
+  dlg.showModal();
+  ($('#sheet-url').value ? $('#sheet-pass') : $('#sheet-url')).focus();
+}
+
+$('#sheet-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const url = $('#sheet-url').value.trim();
+  const passcode = $('#sheet-pass').value;
+  const err = $('#sheet-error');
+  if (!SHEET_URL_RE.test(url)) { err.textContent = 'That doesn’t look right. The link starts with https://script.google.com/macros/s/ and ends with /exec.'; err.hidden = false; return; }
+  if (!passcode) { err.textContent = 'Enter the passcode set in the sheet’s Script Properties.'; err.hidden = false; return; }
+  const prev = backend;
+  backend = { url, passcode };
+  const submit = $('#sheet-save');
+  submit.disabled = true;
+  try {
+    await api('list');
+  } catch (ex) {
+    backend = prev;
+    err.textContent = ex.message;
+    err.hidden = false;
+    return;
+  } finally {
+    submit.disabled = false;
+  }
+  store.set(BACKEND_KEY, backend);
+  const dlg = $('#sheet-dialog');
+  const after = dlg.dataset.after;
+  dlg.close();
+  await refreshFromSheet();
+  if (after === 'add') openAdd();
+});
+
+function disconnect() {
+  backend = null;
+  try { localStorage.removeItem(BACKEND_KEY); localStorage.removeItem(RECORDS_KEY); } catch { /* ignore */ }
+  $('#sheet-dialog').close();
+  setStatus('Disconnected from the Google Sheet. Ticks are saved on this phone only.');
+}
+
+// ----- Adding an author
+
+function openAdd() {
+  if (!connected()) { openSettings('add'); return; }
+  $('#add-name').value = '';
+  $('#add-hint').value = '';
+  $('#add-error').hidden = true;
+  $('#add-dialog').showModal();
+  $('#add-name').focus();
+}
+
+$('#add-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const name = $('#add-name').value.trim().replace(/\s+/g, ' ');
+  const hint = $('#add-hint').value.trim();
+  const err = $('#add-error');
+  if (name.length < 2) { err.textContent = 'Type the author’s name.'; err.hidden = false; return; }
+  const dupe = authors.find((a) => fold(a.name) === fold(name));
+  if (dupe) { err.textContent = `${dupe.name} is already on the list.`; err.hidden = false; return; }
+  $('#add-dialog').close();
+  research(name, 'add', { hint });
+});
+
+const researching = new Set();
+
+// Add (or retry) an author. A placeholder card shows right away; research takes up to a minute or two.
+async function research(name, action, extra = {}) {
+  if (researching.has(fold(name))) return;
+  researching.add(fold(name));
+  if (!authors.some((a) => fold(a.name) === fold(name))) {
+    setAuthors([...authors, { name, status: 'researching', debut: {}, series: {}, pseudonyms: [], awards: [] }]);
+  } else {
+    authors.forEach((a) => { if (fold(a.name) === fold(name)) a.status = 'researching'; });
+  }
+  ui.query = ''; searchInput.value = '';
+  rerender();
+  if (listView.hidden === false) window.scrollTo({ top: 0, behavior: 'smooth' });
+  setStatus(`Looking up ${name}… this can take a minute or two.`);
+  try {
+    const out = await api(action, Object.assign({ name }, extra));
+    const rec = out.record;
+    setAuthors(authors.filter((a) => fold(a.name) !== fold(name)).concat(rec));
+    store.set(RECORDS_KEY, authors.map(({ slug, sortKey, ...r }) => r));
+    rerender();
+    const added = authors.find((a) => fold(a.name) === fold(rec.name));
+    if (added && listView.hidden === false) openAuthor(added.slug); // show what was found
+    setStatus(`Added ${rec.name}: ${rec.debut && rec.debut.title ? `${rec.debut.title}${rec.debut.year ? ` (${rec.debut.year})` : ''}` : 'debut not found yet'}.`);
+  } catch (err) {
+    if (err.code === 'duplicate' || err.code === 'limit' || err.code === 'passcode') {
+      setAuthors(authors.filter((a) => !(fold(a.name) === fold(name) && a.status === 'researching' && action === 'add')));
+    } else {
+      authors.forEach((a) => { if (fold(a.name) === fold(name)) a.status = 'failed'; });
+    }
+    rerender();
+    setStatus(`Couldn’t look up ${name}. ${err.message}`, 'error', err.code === 'passcode');
+  } finally {
+    researching.delete(fold(name));
+  }
+}
+
+// Authors still "researching" in the sheet (e.g. the phone went to sleep): the sheet's timer finishes them;
+// check back in a minute.
+let resumeTimer = null;
+function resumeResearching() {
+  clearTimeout(resumeTimer);
+  if (authors.some((a) => a.status === 'researching' && !researching.has(fold(a.name)))) {
+    resumeTimer = setTimeout(() => refreshFromSheet({ quiet: true }), 60000);
+  }
+}
+
+// ----- Header menu
+
+function toggleMenu(open) {
+  const btn = $('#menu-btn');
+  const menu = $('#menu');
+  const show = open ?? menu.hidden;
+  menu.hidden = !show;
+  btn.setAttribute('aria-expanded', String(show));
+  if (show) $('button', menu).focus();
+}
+document.addEventListener('click', (e) => {
+  if (!$('#menu').hidden && !e.target.closest('#menu, #menu-btn')) toggleMenu(false);
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#menu').hidden) { toggleMenu(false); $('#menu-btn').focus(); } });
 
 // ---------- Events ----------
 
@@ -504,6 +718,7 @@ function toggleRead(slug) {
   const a = authors.find((x) => x.slug === slug);
   if (!a) return;
   setRead(a, !isRead(a));
+  saveReadToSheet(a.name, isRead(a));
   if (!detailView.hidden) {
     renderProgress();
     const read = isRead(a);
@@ -525,7 +740,8 @@ function toggleRead(slug) {
   const fresh = $(`.card[data-slug="${CSS.escape(slug)}"] [data-read]`);
   if (fresh) fresh.focus({ preventScroll: true });
   renderProgress();
-  const { total, done } = { total: authors.length, done: authors.filter(isRead).length };
+  const total = authors.length;
+  const done = authors.filter(isRead).length;
   if (total && done === total) renderList();
   else $('#banner').innerHTML = '';
 }
@@ -533,15 +749,20 @@ function toggleRead(slug) {
 document.addEventListener('click', (e) => {
   const t = e.target.closest('button');
   if (!t) return;
+  const act = t.dataset.action;
   if (t.dataset.read) toggleRead(t.dataset.read);
   else if (t.dataset.open) openAuthor(t.dataset.open);
   else if (t.dataset.filter) { ui.filter = t.dataset.filter; saveUI(); renderList(); }
-  else if (t.dataset.action === 'back') goBack();
-  else if (t.dataset.action === 'clear-search' || t.id === 'search-clear') clearSearch();
-  else if (t.id === 'export') exportCSV();
-  else if (t.id === 'sync') syncSheet();
-  else if (t.id === 'sheet-change') openSheetSetup();
-  else if (t.id === 'sheet-cancel') $('#sheet-dialog').close();
+  else if (t.dataset.retry) research(t.dataset.retry, 'retry');
+  else if (act === 'back') goBack();
+  else if (act === 'clear-search' || t.id === 'search-clear') clearSearch();
+  else if (act === 'add') openAdd();
+  else if (act === 'menu') toggleMenu();
+  else if (act === 'refresh') { toggleMenu(false); connected() ? refreshFromSheet() : openSettings(); }
+  else if (act === 'export') { toggleMenu(false); exportCSV(); }
+  else if (act === 'settings') { toggleMenu(false); openSettings(); }
+  else if (act === 'disconnect') disconnect();
+  else if (act === 'close-dialog') t.closest('dialog').close();
 });
 
 const searchInput = $('#search');
@@ -557,33 +778,31 @@ function clearSearch() {
 }
 function saveUI() { store.set(UI_KEY, { filter: ui.filter, sort: ui.sort }); }
 
-$('#sheet-form').addEventListener('submit', (e) => {
-  e.preventDefault();
-  const url = $('#sheet-url').value.trim();
-  if (!SHEET_URL_RE.test(url)) { $('#sheet-url-error').hidden = false; return; }
-  store.set(SHEET_KEY, url);
-  $('#sheet-dialog').close();
-  syncSheet();
-});
-
 window.addEventListener('hashchange', route);
 
 // ---------- Boot ----------
+// Show something immediately (last sheet copy, else the bundled list), then refresh from the sheet.
 
-fetch('authors.json', { cache: 'no-cache' })
-  .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then((data) => {
-    const seen = new Map();
-    authors = (Array.isArray(data) ? data : []).filter((a) => a && a.name).map((a) => {
-      let slug = slugify(a.name) || 'author';
-      const n = (seen.get(slug) || 0) + 1;
-      seen.set(slug, n);
-      if (n > 1) slug += `-${n}`;
-      return Object.assign({}, a, { slug, sortKey: surnameKey(a.name) });
-    });
+(async function boot() {
+  const cached = connected() ? store.get(RECORDS_KEY, null) : null;
+  if (cached && cached.length) {
+    setAuthors(cached);
     route();
-  })
-  .catch(() => {
-    $('#cards').innerHTML = '';
-    $('#empty').innerHTML = '<div class="empty"><h2>Couldn’t load the list.</h2><p>Check your connection and try again.</p><button type="button" class="btn" onclick="location.reload()">Try again</button></div>';
-  });
+  } else {
+    try {
+      const r = await fetch('authors.json', { cache: 'no-cache' });
+      if (!r.ok) throw new Error(r.status);
+      setAuthors(await r.json());
+      route();
+    } catch {
+      $('#cards').innerHTML = '';
+      $('#empty').innerHTML = '<section class="empty"><p class="big-line">Couldn’t load the list.</p><p class="sub">Check your connection and try again.</p><button type="button" class="outline-btn" onclick="location.reload()">Try again</button></section>';
+      return;
+    }
+  }
+  if (connected()) refreshFromSheet({ quiet: true });
+})();
+
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  navigator.serviceWorker.register('sw.js').catch(() => { /* offline support is a bonus */ });
+}
