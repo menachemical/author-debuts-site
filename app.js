@@ -15,7 +15,7 @@ const store = {
 };
 
 const READ_KEY = 'authorDebuts.read.v1';     // { "<author name>": { read, readAt? } } (older: true|false)
-const IMG_KEY = 'authorDebuts.images.v1';    // { "<slug>": { cover, photo } }
+const IMG_KEY = 'authorDebuts.images.v2';    // { "<slug>": { cover, photo } }
 const UI_KEY = 'authorDebuts.ui.v1';         // { filter, sort }
 
 // ---------- State ----------
@@ -93,10 +93,14 @@ const icon = {
 
 // ---------- Rendering pieces shared by card + detail ----------
 
+// "Book 1 of the Dublin Murder Squad series" (series names sometimes already end in "series").
+const seriesPhrase = (name) => `Book 1 of the ${String(name).replace(/\s+series$/i, '')} series`;
+const seriesTail = (s) => (s && s.started && s.name ? `, book 1 of the ${esc(String(s.name).replace(/\s+series$/i, ''))} series` : '');
+
 function seriesHTML(a) {
   if (!(a.debut && a.debut.title)) return '';
   return a.series && a.series.started && a.series.name
-    ? `<p class="line"><span class="label">Starts:</span> ${esc(a.series.name)}</p>`
+    ? `<p class="line">${esc(seriesPhrase(a.series.name))}</p>`
     : '<p class="standalone">Standalone</p>';
 }
 
@@ -108,7 +112,7 @@ function pensHTML(a) {
   if (!list.length) return '';
   return `<div class="pens">${list.map((p) => {
     const f = p.first || {};
-    const tail = [f.year ? `(${esc(f.year)})` : '', p.series && p.series.started && p.series.name ? `, starts ${esc(p.series.name)}` : ''].join('');
+    const tail = [f.year ? `(${esc(f.year)})` : '', seriesTail(p.series)].join('');
     if (!hasRealTitle(f)) {
       const bits = [f.type, f.year].filter(Boolean).map(esc).join(', ');
       return `<p class="pen muted">as ${esc(p.name)}${bits ? ` · ${bits}` : ''}</p>`;
@@ -176,35 +180,43 @@ function statusHTML(a) {
   return '';
 }
 
+// Cover for the list: the Open Library image if we have a cover id, over a cloth-bound fallback
+// that also shows while the image loads or if it fails. The browser never searches for covers.
+function coverThumbHTML(a) {
+  const title = (a.debut && a.debut.title) || shown(a);
+  const img = a.coverId
+    ? `<img class="thumb-img" src="https://covers.openlibrary.org/b/id/${encodeURIComponent(a.coverId)}-M.jpg?default=false" alt="" loading="lazy" referrerpolicy="no-referrer">`
+    : '';
+  return `<span class="thumb" style="--cloth:${clothColor(title)}" aria-hidden="true">
+    <span class="thumb-cloth"><span class="t-spine"></span><span class="t-rule"></span><span class="t-rule"></span>
+      <span class="t-title">${esc(title)}</span><span class="t-line"></span><span class="t-author">${esc(shown(a))}</span></span>
+    ${img}
+  </span>`;
+}
+
 function cardHTML(a) {
   const read = isRead(a);
+  const d = a.debut || {};
   if (a.status === 'researching' || a.status === 'failed') {
-    return `<li class="card" data-slug="${esc(a.slug)}">
-      <h3 class="card-heading"><span class="author">${esc(shown(a))}</span></h3>
-      ${statusHTML(a)}
+    return `<li class="item is-pending" data-slug="${esc(a.slug)}">
+      <div class="item-open">${coverThumbHTML(a)}
+        <span class="item-text"><span class="author">${esc(shown(a))}</span>${statusHTML(a)}</span>
+      </div>
     </li>`;
   }
-  return `<li class="card${read ? ' is-read' : ''}" data-slug="${esc(a.slug)}">
-    <h3 class="card-heading">
-      <button type="button" class="card-open" data-open="${esc(a.slug)}">
-        <span class="stack">
-          <span class="author">${esc(shown(a))}</span>
-          <span>
-            <span class="title">${esc((a.debut && a.debut.title) || 'Debut not found yet')}</span>
-            ${metaHTML(a)}
-          </span>
-        </span>
-        ${icon.chevron}
-      </button>
-    </h3>
-    ${seriesHTML(a)}
-    ${pensHTML(a)}
-    ${awardsHTML(a)}
-    ${unverifiedChipHTML(a)}
-    <div class="card-foot">
-      <div class="divider"></div>
-      ${toggleHTML(a)}
-    </div>
+  const meta = [d.year ? esc(d.year) : '', isNovel(d.type) ? '' : esc(d.type)].filter(Boolean).join(' · ');
+  return `<li class="item${read ? ' is-read' : ''}" data-slug="${esc(a.slug)}">
+    <button type="button" class="item-open" data-open="${esc(a.slug)}" aria-label="${esc(shown(a))}: ${esc(d.title || 'debut not found yet')}${d.year ? `, ${esc(d.year)}` : ''}. Open details">
+      ${coverThumbHTML(a)}
+      <span class="item-text">
+        <span class="author">${esc(shown(a))}</span>
+        <span class="title">${esc(d.title || 'Debut not found yet')}</span>
+        <span class="item-meta">${meta}<span class="read-word">${meta ? ' · ' : ''}Read</span></span>
+      </span>
+    </button>
+    <button type="button" class="item-check" data-read="${esc(a.slug)}" aria-pressed="${read}" aria-label="${esc(toggleLabel(a, read))}">
+      <span class="box">${icon.check(18)}</span>
+    </button>
   </li>`;
 }
 
@@ -285,7 +297,7 @@ function factsHTML(a) {
     if (!isNovel(d.type)) v += ` <span class="pill">${esc(d.type)}</span>`;
     if (d.publishedAs) v += `<span class="fact-sub">published as ${esc(d.publishedAs)}</span>`;
     rows.push(['Debut', v]);
-    rows.push(['Series', a.series && a.series.started && a.series.name ? `Starts ${esc(a.series.name)}` : '<span class="muted">Standalone</span>']);
+    rows.push(['Series', a.series && a.series.started && a.series.name ? esc(seriesPhrase(a.series.name)) : '<span class="muted">Standalone</span>']);
   }
   const pens = (a.pseudonyms || []).filter((p) => p && p.name);
   if (pens.length) {
@@ -295,7 +307,7 @@ function factsHTML(a) {
         const bits = [f.type, f.year].filter(Boolean).map(esc).join(', ');
         return `<span class="fact-line muted">as ${esc(p.name)}${bits ? ` · ${bits}` : ''}</span>`;
       }
-      const series = p.series && p.series.started && p.series.name ? `, starts ${esc(p.series.name)}` : '';
+      const series = seriesTail(p.series);
       return `<span class="fact-line"><strong>${esc(p.name)}</strong> · <em>${esc(f.title)}</em>${f.year ? ` (${esc(f.year)})` : ''}${series}</span>`;
     }).join('')]);
   }
@@ -363,17 +375,6 @@ function firstLoadable(urls) {
   })), Promise.resolve(null));
 }
 
-let olSearchMemo = new Map();
-function olSearch(a) {
-  if (!olSearchMemo.has(a.slug)) {
-    const d = a.debut || {};
-    const author = d.publishedAs || a.name.split(/\s+(?:&|and)\s+/i)[0];
-    const q = new URLSearchParams({ title: d.title || '', author, limit: '5', fields: 'key,title,cover_i,isbn,author_key' });
-    olSearchMemo.set(a.slug, d.title ? getJSON(`https://openlibrary.org/search.json?${q}`).then((r) => (r && r.docs) || []) : Promise.resolve([]));
-  }
-  return olSearchMemo.get(a.slug);
-}
-
 async function wikiPhoto(title, requireWriter) {
   if (!title) return null;
   const r = await getJSON(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title.replace(/ /g, '_'))}`);
@@ -382,41 +383,22 @@ async function wikiPhoto(title, requireWriter) {
   return r.thumbnail.source;
 }
 
+// Covers and author photos come only from ids saved in the data (tools/fetch_covers.py);
+// the browser never searches Open Library or Google Books.
 async function findCover(a) {
   const img = a.images || {};
-  const d = a.debut || {};
-  const direct = [
-    img.coverId && `${OL}/b/id/${img.coverId}-L.jpg?default=false`,
+  return firstLoadable([
+    a.coverId && `${OL}/b/id/${a.coverId}-L.jpg?default=false`,
     img.isbn && `${OL}/b/isbn/${encodeURIComponent(img.isbn)}-L.jpg?default=false`,
-  ];
-  let url = await firstLoadable(direct);
-  if (url) return url;
-
-  const docs = await olSearch(a);
-  const withCover = docs.filter((x) => x.cover_i).slice(0, 2);
-  url = await firstLoadable(withCover.map((x) => `${OL}/b/id/${x.cover_i}-L.jpg?default=false`));
-  if (url) return url;
-
-  if (d.title) {
-    const q = `intitle:${d.title} inauthor:${(d.publishedAs || a.name).split(/\s+(?:&|and)\s+/i)[0]}`;
-    const g = await getJSON(`https://www.googleapis.com/books/v1/volumes?maxResults=3&q=${encodeURIComponent(q)}`);
-    const links = ((g && g.items) || []).map((it) => it.volumeInfo && it.volumeInfo.imageLinks).filter(Boolean);
-    url = await firstLoadable(links.map((l) => (l.thumbnail || l.smallThumbnail || '').replace(/^http:/, 'https:').replace('&edge=curl', '')));
-  }
-  return url;
+  ]);
 }
 
 async function findPhoto(a) {
   const img = a.images || {};
   let url = await wikiPhoto(img.wikipediaTitle, false);
   if (url) return url;
-
-  const keys = [img.olAuthorKey];
-  const docs = await olSearch(a);
-  docs.forEach((x) => (x.author_key || []).slice(0, 1).forEach((k) => keys.push(k)));
-  url = await firstLoadable([...new Set(keys.filter(Boolean))].slice(0, 3).map((k) => `${OL}/a/olid/${k}-M.jpg?default=false`));
+  url = await firstLoadable([img.olAuthorKey && `${OL}/a/olid/${img.olAuthorKey}-M.jpg?default=false`]);
   if (url) return url;
-
   // Last resort: Wikipedia by name, only if the article is clearly about a writer.
   return img.wikipediaTitle ? null : wikiPhoto(a.name.split(/\s+(?:&|and)\s+/i)[0], true);
 }
@@ -540,10 +522,10 @@ function exportTable() {
     const d = a.debut || {};
     const pens = (a.pseudonyms || []).map((p) => {
       const f = p.first || {};
-      return `${p.name}: ${f.title || ''}${f.year ? ` (${f.year})` : ''}${p.series && p.series.started && p.series.name ? `, starts ${p.series.name}` : ''}`;
+      return `${p.name}: ${f.title || ''}${f.year ? ` (${f.year})` : ''}${p.series && p.series.started && p.series.name ? `, book 1 of the ${String(p.series.name).replace(/\s+series$/i, '')} series` : ''}`;
     }).join('; ');
     return [a.name, d.title || '', d.year || '', d.type || '', d.publishedAs || '', a.series && a.series.started ? 'Yes' : 'No',
-      a.series && a.series.started ? a.series.name : '', pens, (a.awards || []).join('; '), a.notes || '',
+      a.series && a.series.started ? seriesPhrase(a.series.name) : '', pens, (a.awards || []).join('; '), a.notes || '',
       a.funFact || '', a.confidence || '', isRead(a) ? 'Yes' : 'No'];
   });
   return [header, ...rows];
@@ -879,12 +861,12 @@ function toggleRead(slug) {
   // In the list: update the card in place so the tap target doesn't jump,
   // unless the current filter means the card should now leave the list.
   if (ui.filter !== 'all') { renderList(); return; }
-  const card = $(`.card[data-slug="${CSS.escape(slug)}"]`);
+  const card = $(`.item[data-slug="${CSS.escape(slug)}"]`);
   if (!card) { renderList(); return; }
   const tmp = document.createElement('div');
   tmp.innerHTML = cardHTML(a);
   card.replaceWith(tmp.firstElementChild);
-  const fresh = $(`.card[data-slug="${CSS.escape(slug)}"] [data-read]`);
+  const fresh = $(`.item[data-slug="${CSS.escape(slug)}"] [data-read]`);
   if (fresh) fresh.focus({ preventScroll: true });
   renderProgress();
   const total = authors.length;
@@ -927,6 +909,7 @@ function clearSearch() {
 function saveUI() { store.set(UI_KEY, { filter: ui.filter, sort: ui.sort }); }
 
 window.addEventListener('hashchange', route);
+document.addEventListener('error', (e) => { if (e.target.matches && e.target.matches('img.thumb-img')) e.target.remove(); }, true);
 
 
 // ---------- Boot ----------
