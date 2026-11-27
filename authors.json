@@ -133,10 +133,11 @@
   "pseudonyms": [],
   "awards": [],
   "notes": "Soap opera creator (All My Children, One Life to Live). She died in 2016, just after finishing the memoir.",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
-   "https://www.penguinrandomhouse.com/books/548744/my-life-to-live-by-agnes-nixon-foreword-by-carol-burnett/",
-   "https://en.wikipedia.org/wiki/Agnes_Nixon"
+   "https://en.wikipedia.org/wiki/Agnes_Nixon",
+   "https://www.goodreads.com/book/show/32148591-my-life-to-live",
+   "https://openlibrary.org/search.json?author=Agnes+Nixon"
   ],
   "images": {
    "olAuthorKey": "OL7614912A",
@@ -275,10 +276,10 @@
  {
   "name": "Alex Finlay",
   "debut": {
-   "title": "Every Last Fear",
-   "year": 2021,
+   "title": "The Last Justice",
+   "year": 2012,
    "type": "novel",
-   "publishedAs": "Alex Finlay"
+   "publishedAs": "Anthony Franze"
   },
   "series": {
    "started": false,
@@ -286,10 +287,14 @@
   },
   "pseudonyms": [],
   "awards": [],
-  "notes": "Every Last Fear is by Alex Finlay, a pen name. A different author, Alex Finley, writes the Victor Caine spy satires. I could not confirm whether the person behind 'Alex Finlay' published earlier books under another name.",
-  "confidence": "medium",
+  "notes": "Alex Finlay is a pen name of Washington lawyer Anthony Franze. His law firm says he writes under his own name and a pen name, and Goodreads lists Franze's earlier thrillers under Finlay. His first novel was The Last Justice (Sterling & Ross, 2012). In 2011 he also co-edited a legal handbook for the American Bar Association, 'Brand Integrity'.",
+  "confidence": "high",
   "sources": [
-   "https://openlibrary.org/authors/OL8009689A"
+   "https://www.arnoldporter.com/en/people/f/franze-anthony-j",
+   "https://www.alexfinlaybooks.com/about",
+   "https://www.goodreads.com/book/show/13279642-the-last-justice",
+   "https://openlibrary.org/search.json?author=Anthony+Franze",
+   "https://www.amazon.com/dp/0982139187"
   ],
   "images": {
    "olAuthorKey": "OL8009689A",
@@ -946,10 +951,10 @@
   "pseudonyms": [],
   "awards": [],
   "notes": "Wrote several travel guides before turning to fiction with The Spanish Bow (2007).",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
-   "https://www.encyclopedia.com/arts/educational-magazines/romano-lax-andromeda-1970",
-   "https://openlibrary.org/authors/OL381609A"
+   "https://openlibrary.org/search.json?author=Andromeda+Romano-Lax",
+   "https://www.goodreads.com/book/show/1344064.Sea_Kayaking_in_Baja"
   ],
   "images": {
    "olAuthorKey": "OL381609A",
@@ -985,9 +990,10 @@
   "pseudonyms": [],
   "awards": [],
   "notes": "",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
-   "https://en.wikipedia.org/wiki/Angela_Buchdahl"
+   "https://www.goodreads.com/book/show/223854856-heart-of-a-stranger",
+   "https://www.amazon.com/dp/0593490177"
   ],
   "images": {
    "olAuthorKey": "",
@@ -1783,9 +1789,11 @@
   "pseudonyms": [],
   "awards": [],
   "notes": "'P A Paris' assumed to be a misspelling of B. A. Paris.",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
-   "https://en.wikipedia.org/wiki/B._A._Paris"
+   "https://en.wikipedia.org/wiki/B._A._Paris",
+   "https://www.goodreads.com/book/show/29437949-behind-closed-doors",
+   "https://openlibrary.org/search.json?q=behind+closed+doors&author=Paris"
   ],
   "images": {
    "olAuthorKey": "OL7386651A",
@@ -2014,9 +2022,11 @@
   "pseudonyms": [],
   "awards": [],
   "notes": "",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
-   "https://openlibrary.org/authors/OL16137723A"
+   "https://www.goodreads.com/book/show/231108670-strangers",
+   "https://www.amazon.com/dp/0593733312",
+   "https://openlibrary.org/search.json?author=Belle+Burden"
   ],
   "images": {
    "olAuthorKey": "OL16137723A",
@@ -2521,9 +2531,10 @@
   "pseudonyms": [],
   "awards": [],
   "notes": "Name is probably C. G. (Cait) Drews, the Paper Fury blogger.",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
-   "https://www.goodreads.com/book/show/36389267-a-thousand-perfect-notes"
+   "https://www.goodreads.com/book/show/36389267-a-thousand-perfect-notes",
+   "https://openlibrary.org/search.json?author=C.+G.+Drews"
   ],
   "images": {
    "olAuthorKey": "OL7822370A",
@@ -2547,10 +2558,10 @@
  {
   "name": "C. J. Archer",
   "debut": {
-   "title": "Honor Bound",
+   "title": "Redemption",
    "year": 2011,
-   "type": "novel (historical romance)",
-   "publishedAs": ""
+   "type": "novel (historical paranormal romance, self-published)",
+   "publishedAs": "C. J. Archer"
   },
   "series": {
    "started": false,
@@ -2558,10 +2569,12 @@
   },
   "pseudonyms": [],
   "awards": [],
-  "notes": "Unsure whether Honor Bound starts a series.",
-  "confidence": "low",
+  "notes": "Her self-published novel Redemption came out on January 28, 2011, a few weeks before The Mercenary's Price (February 5) and Honor Bound (February 15). Honor Bound is book 1 of her Witchblade Chronicles.",
+  "confidence": "high",
   "sources": [
-   "https://www.fictiondb.com/author/cj-archer~70692.htm"
+   "https://www.goodreads.com/book/show/10351619-redemption",
+   "https://www.amazon.com/dp/B004LGRZGG",
+   "https://www.goodreads.com/book/show/10540279-honor-bound"
   ],
   "images": {
    "olAuthorKey": "OL7476217A",
@@ -2585,14 +2598,14 @@
  {
   "name": "C. J. Box",
   "debut": {
-   "title": "Open Season",
-   "year": 2001,
-   "type": "novel",
-   "publishedAs": ""
+   "title": "Montana, Wyoming & Idaho (Travel Smart trip planner)",
+   "year": 1998,
+   "type": "non-fiction (travel guidebook, co-written with Paul Otteson)",
+   "publishedAs": "C. J. Box"
   },
   "series": {
-   "started": true,
-   "name": "Joe Pickett"
+   "started": false,
+   "name": ""
   },
   "pseudonyms": [],
   "awards": [
@@ -2601,11 +2614,13 @@
    "Barry Award – Best First Novel (2002)",
    "Gumshoe Award – Best First Novel (2002)"
   ],
-  "notes": "My best guess is that 'C J Fox' is a misspelling of C. J. Box. The only real C.J. Fox writes erotica, and none of those books match. Candice Fox is another possibility.",
-  "confidence": "low",
+  "notes": "Open Library and Goodreads both credit C.J. Box as co-author of a Montana, Wyoming and Idaho travel guide (John Muir Publications, March 1998; second edition 2000), and both link it to the novelist's author page. That fits his work running a tourism marketing firm. His first novel, Open Season (2001), began the Joe Pickett series.",
+  "confidence": "medium",
   "sources": [
-   "https://en.wikipedia.org/wiki/C._J._Box",
-   "https://www.goodreads.com/author/show/5361923.C_J_Fox"
+   "https://openlibrary.org/works/OL14907291W",
+   "https://www.goodreads.com/book/show/575315.Travel_Smart",
+   "https://archive.org/details/travelsmartmonta0000cjbo",
+   "https://en.wikipedia.org/wiki/C._J._Box"
   ],
   "images": {
    "olAuthorKey": "OL1392611A",
@@ -2761,10 +2776,12 @@
   "pseudonyms": [],
   "awards": [],
   "notes": "Cold Turkey was nominated for the British Fantasy Award (no win).",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
-   "https://en.wikipedia.org/wiki/Carole_Johnstone",
-   "https://www.goodreads.com/book/show/21836924-cold-turkey"
+   "https://en.wikipedia.org/wiki/British_Fantasy_Award_for_Best_Novella",
+   "https://www.goodreads.com/book/show/21836924-cold-turkey",
+   "https://www.goodreads.com/book/show/22808978-the-bright-day-is-done",
+   "https://en.wikipedia.org/wiki/British_Fantasy_Award_for_Best_Collection"
   ],
   "images": {
    "olAuthorKey": "OL7504285A",
@@ -2839,9 +2856,10 @@
   "pseudonyms": [],
   "awards": [],
   "notes": "",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
-   "https://openlibrary.org/search.json?title=Final+Crossing&author=Carter+Wilson"
+   "https://www.goodreads.com/book/show/33049898-final-crossing",
+   "https://openlibrary.org/search.json?q=final+crossing+carter+wilson"
   ],
   "images": {
    "olAuthorKey": "OL9925174A",
@@ -2992,10 +3010,10 @@
   "pseudonyms": [],
   "awards": [],
   "notes": "If self-published books don't count for you, the debut is Distress Signals (2016). It was shortlisted for the CWA John Creasey Dagger but did not win.",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
-   "https://en.wikipedia.org/wiki/Catherine_Ryan_Howard",
-   "https://openlibrary.org/search.json?title=Mousetrapped"
+   "https://www.goodreads.com/book/show/7902458-mousetrapped",
+   "https://openlibrary.org/search.json?author=Catherine+Ryan+Howard"
   ],
   "images": {
    "olAuthorKey": "OL7532552A",
@@ -3174,9 +3192,9 @@
  {
   "name": "Charlotte McConaghy",
   "debut": {
-   "title": "Arrival",
-   "year": 2009,
-   "type": "novel (YA fantasy)",
+   "title": "The Pearl",
+   "year": 2005,
+   "type": "novel (YA fantasy, self-published via BookSurge)",
    "publishedAs": ""
   },
   "series": {
@@ -3185,11 +3203,12 @@
   },
   "pseudonyms": [],
   "awards": [],
-  "notes": "Also wrote the Chronicles of Kaya (2013–) and The Cure series (2014–).",
-  "confidence": "medium",
+  "notes": "Her first Paragor novel came out in December 2005 as The Pearl, self-published through BookSurge when she was about 17. Arrival (Black Dog Books, 2009) is a later edition of that same book, which is why Goodreads dates Arrival's first publication to December 21, 2005.",
+  "confidence": "high",
   "sources": [
-   "https://sf-encyclopedia.com/entry/mcconaghy_charlotte",
-   "https://en.wikipedia.org/wiki/Charlotte_McConaghy"
+   "https://openlibrary.org/works/OL9756234W",
+   "https://www.goodreads.com/book/show/6318132",
+   "https://www.goodreads.com/book/show/8013851-arrival"
   ],
   "images": {
    "olAuthorKey": "OL3746100A",
@@ -3263,10 +3282,10 @@
   "pseudonyms": [],
   "awards": [],
   "notes": "",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
-   "https://openlibrary.org/search.json?title=Forever+Fit&author=Cher",
-   "https://en.wikipedia.org/wiki/Cher"
+   "https://www.goodreads.com/book/show/2179410.Forever_Fit",
+   "https://openlibrary.org/search.json?title=forever+fit&author=cher"
   ],
   "images": {
    "olAuthorKey": "OL236183A",
@@ -3720,7 +3739,7 @@
   "name": "Daniel Palmer",
   "debut": {
    "title": "Delirious",
-   "year": 2010,
+   "year": 2011,
    "type": "novel",
    "publishedAs": ""
   },
@@ -3743,12 +3762,12 @@
    }
   ],
   "awards": [],
-  "notes": "Son of Michael Palmer.",
-  "confidence": "medium",
+  "notes": "Delirious is still his first book, but it came out in early 2011 (Kensington, February 2011), not 2010. Publishers Weekly reviewed it ahead of publication in December 2010.",
+  "confidence": "high",
   "sources": [
    "https://www.goodreads.com/book/show/8997981-delirious",
-   "https://www.goodreads.com/author/show/17886725.D_J_Palmer",
-   "https://thenerddaily.com/dj-palmer-author-interview/"
+   "https://www.publishersweekly.com/9780758246646",
+   "https://openlibrary.org/search.json?title=delirious&author=daniel+palmer"
   ],
   "images": {
    "olAuthorKey": "OL4265971A",
@@ -3886,10 +3905,11 @@
   ],
   "awards": [],
   "notes": "Danielle Valentine is one of several pen names. Her first book as Danielle Vega was The Merciless (2014), which started The Merciless series.",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
    "https://en.wikipedia.org/wiki/Danielle_Rollins",
-   "https://www.penguinrandomhouse.com/books/311546/zip-by-ellie-rollins/"
+   "https://www.goodreads.com/book/show/13514362-zip",
+   "https://openlibrary.org/search.json?author=Ellie+Rollins"
   ],
   "images": {
    "olAuthorKey": "OL7485035A",
@@ -3960,10 +3980,10 @@
   "pseudonyms": [],
   "awards": [],
   "notes": "Once Returned was self-published on Kindle. If self-published books are excluded, Ghost Camera (2014) is the next candidate.",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
    "https://en.wikipedia.org/wiki/Darcy_Coates",
-   "https://www.publishersweekly.com/pw/by-topic/authors/profiles/article/84323-happily-ever-after-horror-spotlight-on-darcy-coates.html"
+   "https://www.goodreads.com/book/show/32875976-once-returned"
   ],
   "images": {
    "olAuthorKey": "OL7489473A",
@@ -4830,10 +4850,10 @@
   "pseudonyms": [],
   "awards": [],
   "notes": "He is a rabbi at Park Avenue Synagogue. The 2010 book is an anthology he edited. He has also privately published volumes of sermons.",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
-   "https://www.amazon.com/Jewish-Theology-Our-Time-Foundations/dp/1580234135",
-   "https://openlibrary.org/authors/OL6864134A"
+   "https://openlibrary.org/works/OL18586027W",
+   "https://www.goodreads.com/book/show/6793864-jewish-theology-in-our-time"
   ],
   "images": {
    "olAuthorKey": "OL6864134A",
@@ -4946,10 +4966,11 @@
   "pseudonyms": [],
   "awards": [],
   "notes": "Notes on My Family was nominated for the Carnegie Medal but did not win.",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
-   "https://www.everythingwithwords.com/books/notes-on-my-family/",
-   "https://www.lifeofpippa.co.uk/2017/11/22/notes-on-my-family-qa-with-author-emily-critchley/"
+   "https://www.goodreads.com/book/show/35958767-notes-on-my-family",
+   "https://openlibrary.org/search.json?title=notes+on+my+family&author=critchley",
+   "https://en.wikipedia.org/wiki/Emily_Critchley"
   ],
   "images": {
    "olAuthorKey": "OL9331193A",
@@ -5239,9 +5260,9 @@
  {
   "name": "Eric Jay Dolin",
   "debut": {
-   "title": "Dirty Water/Clean Water: A Chronology of Events Surrounding the Degradation and Cleanup of Boston Harbor",
-   "year": 1990,
-   "type": "non-fiction",
+   "title": "The U.S. Fish and Wildlife Service",
+   "year": 1989,
+   "type": "non-fiction (Know Your Government series)",
    "publishedAs": ""
   },
   "series": {
@@ -5250,11 +5271,11 @@
   },
   "pseudonyms": [],
   "awards": [],
-  "notes": "His early books are environmental and policy works.",
-  "confidence": "medium",
+  "notes": "His first book was The U.S. Fish and Wildlife Service, published by Chelsea House in 1989 as part of its Know Your Government series. Dirty Water/Clean Water came out a year later, in 1990.",
+  "confidence": "high",
   "sources": [
-   "https://www.goodreads.com/author/show/300313.Eric_Jay_Dolin",
-   "https://www.ericjaydolin.com/"
+   "https://en.wikipedia.org/wiki/Eric_Jay_Dolin",
+   "https://openlibrary.org/search.json?title=u.s.+fish+and+wildlife+service&author=dolin"
   ],
   "images": {
    "olAuthorKey": "OL3824107A",
@@ -5329,10 +5350,10 @@
   "pseudonyms": [],
   "awards": [],
   "notes": "Cracks in the Foundation came from a small press, possibly her own. She also wrote Repeaters before The River at Night. If only trade-published books count, her debut is The River at Night (Scout Press, 2017; OL cover 8009746 is the 2008 book).",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
-   "https://www.goodreads.com/author/show/1837302.Erica_Ferencik",
-   "https://books.google.com/books/about/Cracks_in_the_Foundation.html?id=2RSwKX-sQWsC"
+   "https://en.wikipedia.org/wiki/Erica_Ferencik",
+   "https://www.goodreads.com/book/show/4389137-cracks-in-the-foundation"
   ],
   "images": {
    "olAuthorKey": "OL7390286A",
@@ -5368,9 +5389,11 @@
   "pseudonyms": [],
   "awards": [],
   "notes": "",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
-   "https://openlibrary.org/authors/OL8182645A"
+   "https://erikaengelhaupt.com/",
+   "https://www.goodreads.com/search?q=gory+details+engelhaupt",
+   "https://openlibrary.org/works/OL21356577W"
   ],
   "images": {
    "olAuthorKey": "OL8182645A",
@@ -5406,10 +5429,11 @@
   "pseudonyms": [],
   "awards": [],
   "notes": "She also published several poetry chapbooks before 2016, which I have not counted as books.",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
-   "https://www.pw.org/content/ten_questions_for_erika_howsare",
-   "https://erikahowsare.com/"
+   "https://erikahowsare.com/books/",
+   "https://openlibrary.org/search.json?author=Erika+Howsare",
+   "https://www.goodreads.com/search?q=new+pony+howsare"
   ],
   "images": {
    "olAuthorKey": "OL7810510A",
@@ -6069,10 +6093,10 @@
   "pseudonyms": [],
   "awards": [],
   "notes": "Name matches Gilly Macmillan (alphabetical position too); title belongs to Catriona Ward, whose debut was Rawblood (2015). Chose Macmillan based on name.",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
-   "https://www.gillymacmillan.com/book/what-she-knew/",
-   "https://www.goodreads.com/book/show/24931364-burnt-paper-sky"
+   "https://gillymacmillan.com/",
+   "https://openlibrary.org/search.json?author=Gilly+Macmillan"
   ],
   "images": {
    "olAuthorKey": "OL7459402A",
@@ -6173,8 +6197,8 @@
   "name": "Grady Hendrix",
   "debut": {
    "title": "Satan Loves You",
-   "year": 2012,
-   "type": "novel",
+   "year": 2011,
+   "type": "novel (self-published)",
    "publishedAs": ""
   },
   "series": {
@@ -6183,11 +6207,12 @@
   },
   "pseudonyms": [],
   "awards": [],
-  "notes": "Satan Loves You was initially self-published/Creative Commons; if excluded, debut is Horrorstör (2014).",
-  "confidence": "medium",
+  "notes": "Satan Loves You is still his first book, but it first came out as a self-published Kindle e-book on April 21, 2011, with reader reviews from mid-2011. The 2012 date belongs to the later paperback.",
+  "confidence": "high",
   "sources": [
    "https://www.goodreads.com/book/show/11261906-satan-loves-you",
-   "https://en.wikipedia.org/wiki/Grady_Hendrix"
+   "https://www.gradyhendrix.com/about",
+   "https://openlibrary.org/works/OL46006908W"
   ],
   "images": {
    "olAuthorKey": "OL7231153A",
@@ -6463,10 +6488,10 @@
   ],
   "awards": [],
   "notes": "Matched to Hannah Mary McKinnon, a suspense author, on the most likely reading of 'Mary McKinnon'.",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
-   "https://www.orderofbooks.com/authors/hannah-mary-mckinnon/",
-   "https://www.penguinrandomhouse.com/authors/2278712/holly-cassidy/"
+   "https://hannahmarymckinnon.com/",
+   "https://openlibrary.org/search.json?author=Hannah+Mary+McKinnon"
   ],
   "images": {
    "olAuthorKey": "OL7540518A",
@@ -6850,9 +6875,10 @@
   "pseudonyms": [],
   "awards": [],
   "notes": "Generally cited as his first book.",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
-   "https://openlibrary.org/authors/OL20433A"
+   "https://en.wikipedia.org/wiki/Henry_Petroski",
+   "https://openlibrary.org/works/OL112186W"
   ],
   "images": {
    "olAuthorKey": "OL20433A",
@@ -7204,22 +7230,23 @@
  {
   "name": "J.L. Hyde",
   "debut": {
-   "title": "Delta County",
+   "title": "Underground",
    "year": 2021,
    "type": "novel",
    "publishedAs": ""
   },
   "series": {
-   "started": true,
-   "name": "Delta County"
+   "started": false,
+   "name": ""
   },
   "pseudonyms": [],
   "awards": [],
-  "notes": "Upper Peninsula, Michigan mystery author. Underground also came out in 2021; listings put Delta County first.",
-  "confidence": "medium",
+  "notes": "Her own website calls Underground, a mystery set in Oklahoma City, her debut novel and Delta County her second. Underground stands alone, so her first book did not start a series.",
+  "confidence": "high",
   "sources": [
-   "https://www.goodreads.com/author/show/21347766.J_L_Hyde",
-   "https://www.bookseriesinorder.com/j-l-hyde/"
+   "https://jlhyde.com/pages/books",
+   "https://www.goodreads.com/search?q=underground+j.l.+hyde",
+   "https://openlibrary.org/search.json?author=J.L.+Hyde"
   ],
   "images": {
    "olAuthorKey": "OL9849234A",
@@ -7686,9 +7713,9 @@
  {
   "name": "Jayne Ann Krentz",
   "debut": {
-   "title": "Gentle Pirate",
+   "title": "Vintage of Surrender",
    "year": 1979,
-   "type": "novel",
+   "type": "novel (category romance)",
    "publishedAs": "Jayne Castle"
   },
   "series": {
@@ -7758,9 +7785,12 @@
    }
   ],
   "awards": [],
-  "notes": "Some bibliographies list Whirlwind Courtship (as Jayne Taylor) around the same time. Pseudonym first-book years other than Castle are from memory, not checked.",
-  "confidence": "medium",
+  "notes": "Vintage of Surrender came out as MacFadden Romance #132 under the name Jayne Castle in January 1979. Gentle Pirate was her first sale, but it was published later, as Candlelight Ecstasy #2 in December 1980.",
+  "confidence": "high",
   "sources": [
+   "https://en.wikipedia.org/wiki/List_of_works_by_Jayne_Ann_Krentz",
+   "https://openlibrary.org/search.json?q=vintage+of+surrender",
+   "https://www.goodreads.com/book/show/1857282.Gentle_Pirate",
    "https://en.wikipedia.org/wiki/Jayne_Ann_Krentz"
   ],
   "images": {
@@ -7786,7 +7816,7 @@
   "name": "Jayne Cowie",
   "debut": {
    "title": "Curfew",
-   "year": 2021,
+   "year": 2022,
    "type": "novel",
    "publishedAs": ""
   },
@@ -7796,10 +7826,13 @@
   },
   "pseudonyms": [],
   "awards": [],
-  "notes": "UK edition 2021; US edition 2022.",
-  "confidence": "medium",
+  "notes": "Her debut novel came out in 2022: in the UK as After Dark (Penguin, 2022 editions) and in the US as Curfew (Berkley, March 2022). No 2021 edition turned up. The 2024 Paramount+ series Curfew is based on it.",
+  "confidence": "high",
   "sources": [
-   "https://openlibrary.org/authors/OL9571777A"
+   "https://www.penguin.co.uk/books/443377/after-dark-by-cowie-jayne/9781529156768",
+   "https://www.kirkusreviews.com/book-reviews/jayne-cowie/curfew-cowie/",
+   "https://en.wikipedia.org/wiki/Curfew_(2024_TV_series)",
+   "https://openlibrary.org/search.json?q=curfew+cowie"
   ],
   "images": {
    "olAuthorKey": "OL9571777A",
@@ -8028,10 +8061,10 @@
   "pseudonyms": [],
   "awards": [],
   "notes": "Misspelled name. Author of Lute (2022) and Diavola (2024); wrote YA as Jenn Marie Thorne. Assumed to be this Jennifer Thorne.",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
-   "https://www.jenniferthorne.com/",
-   "https://jillgrinbergliterary.com/book_author/jennifer-thorne/"
+   "https://jenniferthorne.com/",
+   "https://openlibrary.org/search.json?author=Jenn+Marie+Thorne"
   ],
   "images": {
    "olAuthorKey": "OL7600029A",
@@ -8565,9 +8598,11 @@
   "pseudonyms": [],
   "awards": [],
   "notes": "This is the pair's first joint book. Individually, Douglas co-authored the academic Sexual Homicide (1988), and Olshaker published novels starting in the late 1970s and early 1980s.",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
-   "https://en.wikipedia.org/wiki/Mindhunter:_Inside_the_FBI%27s_Elite_Serial_Crime_Unit"
+   "https://en.wikipedia.org/wiki/Mindhunter:_Inside_the_FBI%27s_Elite_Serial_Crime_Unit",
+   "https://openlibrary.org/search.json?q=mindhunter+douglas+olshaker",
+   "https://openlibrary.org/search.json?author=Mark+Olshaker"
   ],
   "images": {
    "olAuthorKey": "OL32880A",
@@ -8989,10 +9024,10 @@
   "pseudonyms": [],
   "awards": [],
   "notes": "Identified 'J Malderman' as Josh Malerman. Bird Box was nominated for the Bram Stoker Award but did not win.",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
-   "https://www.goodreads.com/book/show/44510181-malorie",
-   "https://openlibrary.org/authors/OL7239758A"
+   "https://en.wikipedia.org/wiki/Josh_Malerman",
+   "https://openlibrary.org/search.json?author=Josh+Malerman"
   ],
   "images": {
    "olAuthorKey": "OL7239758A",
@@ -9142,10 +9177,10 @@
   "pseudonyms": [],
   "awards": [],
   "notes": "Danish book about Groucho Marx. His first novel was Alfabethuset (1997), and the Department Q series began in 2007.",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
-   "https://www.goodreads.com/book/show/7654893-groucho-co-s-groveste",
-   "https://jussiadlerolsen.com/fact-sheet/"
+   "https://en.wikipedia.org/wiki/Jussi_Adler-Olsen",
+   "https://da.wikipedia.org/wiki/Jussi_Adler-Olsen"
   ],
   "images": {
    "olAuthorKey": "OL6941838A",
@@ -9362,9 +9397,10 @@
   ],
   "awards": [],
   "notes": "Kathy Lawrence was a joint pen name with her husband Larry Martin.",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
-   "https://www.encyclopedia.com/arts/educational-magazines/martin-kat-1947"
+   "https://en.wikipedia.org/wiki/Kat_Martin",
+   "https://openlibrary.org/search.json?author=Kat+Martin"
   ],
   "images": {
    "olAuthorKey": "OL385551A",
@@ -9508,7 +9544,7 @@
   "name": "Kate Kennedy",
   "debut": {
    "title": "One in a Millennial: On Friendship, Feelings, Fangirls, and Fitting In",
-   "year": 2023,
+   "year": 2024,
    "type": "essays/memoir",
    "publishedAs": ""
   },
@@ -9518,8 +9554,8 @@
   },
   "pseudonyms": [],
   "awards": [],
-  "notes": "Ambiguous: more than one author has this name. This is the podcaster and pop-culture writer. Another candidate is the Maine crime novelist Kate Kennedy (End over End, Soho Press, 2001).",
-  "confidence": "low",
+  "notes": "The podcaster Kate Kennedy's One in a Millennial was published by St. Martin's Press in January 2024, not 2023. It is still unclear which Kate Kennedy is meant: another one wrote the crime novel End Over End (Soho Press, 2001).",
+  "confidence": "medium",
   "sources": [
    "https://us.macmillan.com/author/katekennedy",
    "https://www.amazon.com/End-over-Kate-Kennedy/dp/1569472351"
@@ -9633,10 +9669,10 @@
   "pseudonyms": [],
   "awards": [],
   "notes": "Self-published. Her first traditionally published novel was The Girl With No Past (2015).",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
-   "https://www.bookseriesinorder.com/kathryn-croft/",
-   "https://www.fictiondb.com/author/kathryn-croft~330465.htm"
+   "https://en.wikipedia.org/wiki/Kathryn_Croft",
+   "https://openlibrary.org/search.json?author=Kathryn+Croft"
   ],
   "images": {
    "olAuthorKey": "OL7499491A",
@@ -9948,10 +9984,10 @@
   "pseudonyms": [],
   "awards": [],
   "notes": "Several Capstone Press children's nonfiction titles in 2008 (also Monsters of the Deep, Sewers and the Rats That Love Them); debut novel The Mostly True Story of Jack (2011).",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
-   "https://en.wikipedia.org/wiki/Kelly_Barnhill_(author)",
-   "https://www.fictiondb.com/author/kelly-barnhill~63053.htm"
+   "https://openlibrary.org/search.json?author=Kelly%20Barnhill",
+   "https://www.goodreads.com/book/show/2083457.Animals_with_No_Eyes"
   ],
   "images": {
    "olAuthorKey": "OL3775726A",
@@ -10182,10 +10218,10 @@
   "pseudonyms": [],
   "awards": [],
   "notes": "Same Florida attorney who later wrote WWII spy nonfiction; first narrative history book Into the Lion's Mouth (2016). Real estate books credited as Larry B. Loftis.",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
-   "https://www.inman.com/2004/12/21/new-book-reveals-real-estate-tax-lien-investment-secrets/",
-   "https://authorsunbound.com/larry-loftis/"
+   "https://openlibrary.org/search.json?q=profit+by+investing+in+real+estate+tax+liens",
+   "https://www.goodreads.com/book/show/956672.Profit_by_Investing_in_Real_Estate_Tax_Liens"
   ],
   "images": {
    "olAuthorKey": "OL2785900A",
@@ -10531,10 +10567,10 @@
   "pseudonyms": [],
   "awards": [],
   "notes": "Assumed to be thriller author Leslie Wolfe (Tess Winnett, Kay Sharp series); sheet drops the final 'e'.",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
-   "https://www.bookseriesinorder.com/leslie-wolfe/",
-   "https://hbsauthorspotlight.blogspot.com/2017/03/leslie-wolfe-author-interview-at-hbs.html"
+   "https://openlibrary.org/search.json?q=executive+leslie+wolfe",
+   "https://www.goodreads.com/book/show/36128942-executive"
   ],
   "images": {
    "olAuthorKey": "OL7786436A",
@@ -10569,10 +10605,10 @@
   "pseudonyms": [],
   "awards": [],
   "notes": "Published in Australia by Pan Macmillan 2003; US edition 2004.",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
    "https://en.wikipedia.org/wiki/Liane_Moriarty",
-   "https://openlibrary.org/authors/OL1436339A"
+   "https://openlibrary.org/search.json?author=Liane%20Moriarty"
   ],
   "images": {
    "olAuthorKey": "OL1436339A",
@@ -10948,10 +10984,10 @@
   ],
   "awards": [],
   "notes": "",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
    "https://en.wikipedia.org/wiki/Lisa_Jackson_(author)",
-   "https://www.fictiondb.com/author/susan-lynn-crose~1678.htm"
+   "https://www.goodreads.com/book/show/500968.A_Twist_of_Fate"
   ],
   "images": {
    "olAuthorKey": "OL1385386A",
@@ -11025,10 +11061,10 @@
   "pseudonyms": [],
   "awards": [],
   "notes": "Australian author; Australian edition 2023, US (Berkley) 2024.",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
-   "https://www.penguinrandomhouse.com/books/722843/the-stranger-upstairs-by-lisa-m-matlin/",
-   "https://www.bookseriesinorder.com/lisa-m-matlin/"
+   "https://www.goodreads.com/book/show/75495037-the-stranger-upstairs",
+   "https://openlibrary.org/search.json?q=stranger+upstairs+matlin"
   ],
   "images": {
    "olAuthorKey": "OL12409498A",
@@ -11295,9 +11331,10 @@
   "pseudonyms": [],
   "awards": [],
   "notes": "",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
-   "https://en.wikipedia.org/wiki/Louise_Candlish"
+   "https://en.wikipedia.org/wiki/Louise_Candlish",
+   "https://www.goodreads.com/book/show/19098454-the-island-hideaway"
   ],
   "images": {
    "olAuthorKey": "OL2645290A",
@@ -11371,9 +11408,10 @@
   "pseudonyms": [],
   "awards": [],
   "notes": "Australian edition 2022; US edition 2023.",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
-   "https://openlibrary.org/authors/OL10423789A"
+   "https://openlibrary.org/search.json?q=sundressed+tonti",
+   "https://www.goodreads.com/book/show/60875184-sundressed"
   ],
   "images": {
    "olAuthorKey": "OL10423789A",
@@ -11396,21 +11434,24 @@
  {
   "name": "Lucinda Berry",
   "debut": {
-   "title": "Missing Parts",
-   "year": 2016,
-   "type": "novel",
+   "title": "When It All Falls Apart, Book One",
+   "year": 2015,
+   "type": "novel (self-published serial)",
    "publishedAs": ""
   },
   "series": {
-   "started": false,
-   "name": ""
+   "started": true,
+   "name": "When It All Falls Apart (two-part serial)"
   },
   "pseudonyms": [],
   "awards": [],
-  "notes": "Possibly an earlier self-published memoir; not confirmed.",
-  "confidence": "medium",
+  "notes": "Before Missing Parts, she self-published the same story as a two-part serial called When It All Falls Apart, starting in October/November 2015. The 2016 Missing Parts is the collected version and uses the same blurb.",
+  "confidence": "high",
   "sources": [
-   "https://www.bookseriesinorder.com/lucinda-berry/"
+   "https://www.goodreads.com/book/isbn/9781517580551",
+   "https://isbnsearch.org/isbn/9781517580551",
+   "https://openlibrary.org/search.json?q=when+it+all+falls+apart+lucinda+berry",
+   "https://www.goodreads.com/book/show/34189698-missing-parts"
   ],
   "images": {
    "olAuthorKey": "OL7637769A",
@@ -11497,10 +11538,10 @@
   ],
   "awards": [],
   "notes": "Liv Constantine is the joint pen name of sisters Lynne and Valerie Constantine. Lynne alone also writes as L.C. Shaw (The Network, 2019).",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
-   "https://www.bookseriesinorder.com/l-c-shaw-lynne-liv-constantine/",
-   "https://livconstantine.com/about-liv/"
+   "https://www.goodreads.com/book/show/16152831-circle-dance",
+   "https://openlibrary.org/search.json?author=Lynne+Constantine"
   ],
   "images": {
    "olAuthorKey": "OL1395717A",
@@ -11640,10 +11681,10 @@
   ],
   "awards": [],
   "notes": "Swedish author Mattias Edvardsson. Book titles are in Swedish under his full name and in English as M. T. Edvardsson.",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
-   "https://www.adlibris.com/sv-FI/bok/dit-drommar-fardas-for-att-do-9789197812870",
-   "https://www.boktugg.se/2018/07/18/sommartuggare-2018-mattias-edvardsson/"
+   "https://sv.wikipedia.org/wiki/Mattias_Edvardsson",
+   "https://libris.kb.se/xsearch?query=f%C3%B6rf:(Mattias%20Edvardsson)"
   ],
   "images": {
    "olAuthorKey": "OL7949525A",
@@ -12713,11 +12754,10 @@
   "pseudonyms": [],
   "awards": [],
   "notes": "First book is a poetry chapbook (Liquid Light Press, 2015). Her debut novel is Alone (2021, middle-grade verse novel), which started the Alone series and won the Colorado Book Award.",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
-   "https://www.meganefreeman.com/about-megan",
-   "http://liquidlightpress.com/MeganF.htm",
-   "https://www.goodreads.com/book/show/49202861-alone"
+   "https://www.goodreads.com/book/show/28288629-lessons-on-sleeping-alone",
+   "https://www.meganefreeman.com/"
   ],
   "images": {
    "olAuthorKey": "OL8403363A",
@@ -12856,10 +12896,10 @@
  {
   "name": "Mel Brooks",
   "debut": {
-   "title": "The 2000 Year Old Man in the Year 2000: The Book",
-   "year": 1997,
-   "type": "humor",
-   "publishedAs": ""
+   "title": "Silent Movie",
+   "year": 1976,
+   "type": "published screenplay",
+   "publishedAs": "Mel Brooks (with Ron Clark, Rudy DeLuca and Barry Levinson)"
   },
   "series": {
    "started": false,
@@ -12867,11 +12907,14 @@
   },
   "pseudonyms": [],
   "awards": [],
-  "notes": "Co-written with Carl Reiner (HarperCollins, 1997). There may be earlier published screenplays, but no prose book before this was found. His memoir is All About Me! (2021).",
-  "confidence": "medium",
+  "notes": "Ballantine published the Silent Movie screenplay as a mass-market paperback in August 1976, credited to Brooks and his three co-writers. In 1981 Warner Books also published two Brooks books: The 2000 Year Old Man, with Carl Reiner, and Mel Brooks' History of the World Part I. All three came out long before the 1997 book.",
+  "confidence": "high",
   "sources": [
-   "https://en.wikipedia.org/wiki/2000_Year_Old_Man",
-   "https://www.goodreads.com/book/show/1902126.The_2000_Year_Old_Man_in_the_Year_2000"
+   "https://openlibrary.org/books/OL9582130M",
+   "https://archive.org/details/silentmovie00melb",
+   "https://www.goodreads.com/book/show/2144409",
+   "https://openlibrary.org/works/OL2686160W",
+   "https://openlibrary.org/works/OL2686156W"
   ],
   "images": {
    "olAuthorKey": "OL392310A",
@@ -12907,10 +12950,11 @@
   "pseudonyms": [],
   "awards": [],
   "notes": "Her breakout book was The 5 Second Rule (2017).",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
    "https://en.wikipedia.org/wiki/Mel_Robbins",
-   "https://openlibrary.org/authors/OL6961868A"
+   "https://www.goodreads.com/book/show/9735065",
+   "https://openlibrary.org/search?author=Mel+Robbins"
   ],
   "images": {
    "olAuthorKey": "OL6961868A",
@@ -13319,10 +13363,10 @@
  {
   "name": "Moon Unit Zappa",
   "debut": {
-   "title": "America the Beautiful",
-   "year": 2001,
-   "type": "novel",
-   "publishedAs": ""
+   "title": "The Official Valley Girl Coloring Book",
+   "year": 1982,
+   "type": "humor coloring book",
+   "publishedAs": "Moon Zappa (with Frank Zappa)"
   },
   "series": {
    "started": false,
@@ -13330,10 +13374,11 @@
   },
   "pseudonyms": [],
   "awards": [],
-  "notes": "Scribner published it in the US in 2001. Her memoir Earth to Moon came out in 2025.",
-  "confidence": "medium",
+  "notes": "In 1982 Price Stern Sloan published The Official Valley Girl Coloring Book, credited to Moon Zappa and Frank Zappa, as a tie-in to their hit song. That is nearly 20 years before her novel America the Beautiful (2001).",
+  "confidence": "high",
   "sources": [
-   "https://en.wikipedia.org/wiki/Moon_Unit_Zappa"
+   "https://openlibrary.org/works/OL32444883W",
+   "https://www.goodreads.com/book/show/657290"
   ],
   "images": {
    "olAuthorKey": "OL1602440A",
@@ -13369,9 +13414,10 @@
   "pseudonyms": [],
   "awards": [],
   "notes": "British author. Her debut novel is The First Day of Spring (2021).",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
-   "https://openlibrary.org/authors/OL3658013A"
+   "https://openlibrary.org/search?q=time+in+between+tucker",
+   "https://www.goodreads.com/book/show/23315461"
   ],
   "images": {
    "olAuthorKey": "OL3658013A",
@@ -13407,10 +13453,11 @@
   "pseudonyms": [],
   "awards": [],
   "notes": "Tor 2017 novelization of Mac Rogers' audio drama, credited to Nat Cassidy and Mac Rogers. A play, Tenants, came out in 2019. His original debut novel is Mary: An Awakening of Terror (2022).",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
-   "https://openlibrary.org/authors/OL7510690A",
-   "https://us.macmillan.com/books/9781250265234/mary/"
+   "https://en.wikipedia.org/wiki/Nat_Cassidy",
+   "https://www.goodreads.com/book/show/35293339",
+   "https://openlibrary.org/search?author=Nat+Cassidy"
   ],
   "images": {
    "olAuthorKey": "OL7510690A",
@@ -13446,10 +13493,11 @@
   "pseudonyms": [],
   "awards": [],
   "notes": "She self-published it in June 2016, then Thomas & Mercer picked it up. It is followed by After She Fell.",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
-   "https://reedsy.com/blog/stories/natalie-barelli/",
-   "https://www.fantasticfiction.com/b/natalie-barelli/"
+   "https://www.goodreads.com/book/show/34204815",
+   "https://www.goodreads.com/series/218943-emma-fern",
+   "https://openlibrary.org/search?author=Natalie+Barelli"
   ],
   "images": {
    "olAuthorKey": "OL8278911A",
@@ -13514,19 +13562,19 @@
  {
   "name": "Navessa Allen",
   "debut": {
-   "title": "The Lunatics",
-   "year": 2020,
-   "type": "novel (paranormal romance)",
-   "publishedAs": ""
+   "title": "Scandal",
+   "year": 2014,
+   "type": "novel (historical romance)",
+   "publishedAs": "Navessa Allen"
   },
   "series": {
-   "started": false,
-   "name": ""
+   "started": true,
+   "name": "Ladies of Infamy"
   },
   "pseudonyms": [],
   "awards": [],
-  "notes": "Uncertain. If that is wrong, her debut is Lights Out (first self-published, then Zando/Slowburn 2024), which started the Into Darkness series.",
-  "confidence": "low",
+  "notes": "The Lunatics was definitely not her first book. Goodreads dates Scandal (Ladies of Infamy #1) to August 2014, with reader reviews from 2015, and lists other works from 2015 and 2017. Scandal's Kindle edition, though, came out in January 2019, so the 2014 version may have been posted online rather than published. If that is the case, her first proper release is Snowed In (December 2017).",
+  "confidence": "medium",
   "sources": [
    "https://openlibrary.org/authors/OL11132702A",
    "https://www.hachettebookgroup.com/titles/navessa-allen/the-lunatics/9781538784297/"
@@ -13641,9 +13689,11 @@
   "pseudonyms": [],
   "awards": [],
   "notes": "Surname only in sheet; assumed paleontologist Neil Shubin, the best-known author with this surname.",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
-   "https://en.wikipedia.org/wiki/Neil_Shubin"
+   "https://en.wikipedia.org/wiki/Neil_Shubin",
+   "https://www.goodreads.com/book/show/1662160",
+   "https://openlibrary.org/search?author=Neil+Shubin"
   ],
   "images": {
    "olAuthorKey": "OL2675331A",
@@ -13795,9 +13845,10 @@
   "pseudonyms": [],
   "awards": [],
   "notes": "Originally published in Danish as 'Gopler ældes baglæns' (2021); English translation 2022.",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
-   "https://openlibrary.org/search.json?title=Jellyfish+Age+Backwards"
+   "https://www.goodreads.com/book/show/57379745",
+   "https://openlibrary.org/search?q=brendborg"
   ],
   "images": {
    "olAuthorKey": "OL9583673A",
@@ -13981,10 +14032,10 @@
  {
   "name": "Noelle W. Ihli",
   "debut": {
-   "title": "The Thicket",
+   "title": "The Ultimate Guide to Selling on Etsy",
    "year": 2021,
-   "type": "novel",
-   "publishedAs": ""
+   "type": "non-fiction (business how-to)",
+   "publishedAs": "Noelle Ihli (with Jeanne Allen)"
   },
   "series": {
    "started": false,
@@ -13992,10 +14043,12 @@
   },
   "pseudonyms": [],
   "awards": [],
-  "notes": "Also known as Noelle West Ihli.",
-  "confidence": "medium",
+  "notes": "In April 2021 she and Jeanne Allen self-published a guide to selling on Etsy, about three months before The Thicket came out in July 2021. The guide's author bio, which mentions her sons and her love of 'murder and horses (separately, never together)', matches her thriller bio, so it is the same Noelle Ihli.",
+  "confidence": "high",
   "sources": [
-   "https://www.bookseriesinorder.com/noelle-w-ihli/"
+   "https://www.goodreads.com/book/show/57762314-the-ultimate-guide-to-selling-on-etsy",
+   "https://openlibrary.org/works/OL30958325W",
+   "https://www.goodreads.com/book/show/219539959-the-thicket"
   ],
   "images": {
    "olAuthorKey": "OL9775643A",
@@ -14321,10 +14374,10 @@
    "Neukom Institute Literary Arts Award – Debut Speculative Fiction (2019)"
   ],
   "notes": "'Penguin Shepard' interpreted as Peng Shepherd.",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
    "https://en.wikipedia.org/wiki/Peng_Shepherd",
-   "https://home.dartmouth.edu/news/2019/06/neukom-institute-announces-speculative-fiction-contest-winners"
+   "https://openlibrary.org/search.json?author=Peng+Shepherd&sort=old"
   ],
   "images": {
    "olAuthorKey": "OL7537193A",
@@ -14398,10 +14451,10 @@
   "pseudonyms": [],
   "awards": [],
   "notes": "Ambiguous common name; assumed children's author-illustrator Peter Brown (The Wild Robot, Mr. Tiger Goes Wild).",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
    "https://en.wikipedia.org/wiki/Peter_Brown_(illustrator)",
-   "https://openlibrary.org/authors/OL1388278A"
+   "https://openlibrary.org/search.json?author=Peter+Brown&q=Flight+of+the+Dodo"
   ],
   "images": {
    "olAuthorKey": "OL1388278A",
@@ -14699,10 +14752,10 @@
  {
   "name": "Rachel Goldberg-Polin",
   "debut": {
-   "title": "When There Is No More Night: Stories of Grief and Hope",
-   "year": 2025,
+   "title": "When We See You Again",
+   "year": 2026,
    "type": "memoir",
-   "publishedAs": ""
+   "publishedAs": "Rachel Goldberg-Polin"
   },
   "series": {
    "started": false,
@@ -14710,10 +14763,11 @@
   },
   "pseudonyms": [],
   "awards": [],
-  "notes": "She is the mother of Hersh Goldberg-Polin. The title and year come from memory and were not checked this session.",
-  "confidence": "medium",
+  "notes": "Her memoir is called When We See You Again, not When There Is No More Night. Penguin Random House published it in April 2026, and it debuted at #1 on the NYT nonfiction list.",
+  "confidence": "high",
   "sources": [
-   "https://en.wikipedia.org/wiki/Rachel_Goldberg-Polin"
+   "https://en.wikipedia.org/wiki/Rachel_Goldberg-Polin",
+   "https://www.penguinrandomhouse.com/search/site?q=goldberg-polin"
   ],
   "images": {
    "olAuthorKey": "",
@@ -14814,9 +14868,9 @@
   "name": "Rachel Hochhauser",
   "debut": {
    "title": "Lady Tremaine",
-   "year": 2025,
+   "year": 2026,
    "type": "novel",
-   "publishedAs": ""
+   "publishedAs": "Rachel Hochhauser"
   },
   "series": {
    "started": false,
@@ -14824,11 +14878,11 @@
   },
   "pseudonyms": [],
   "awards": [],
-  "notes": "Lady Tremaine is a Cinderella retelling and a Reese's Book Club pick. Martin's.",
-  "confidence": "medium",
+  "notes": "Lady Tremaine is right, but it came out in 2026, not 2025. St. Martin's Press published it, and it was Reese's Book Club pick for March 2026.",
+  "confidence": "high",
   "sources": [
-   "https://www.bookbrowse.com/biographies/index.cfm/author_number/x23026/rachel-hochhauser",
-   "https://reesesbookclub.com/book/lady-tremaine/"
+   "https://openlibrary.org/isbn/9781250396341.json",
+   "https://en.wikipedia.org/wiki/Reese%27s_Book_Club"
   ],
   "images": {
    "olAuthorKey": "OL16513033A",
@@ -16369,9 +16423,9 @@
   "name": "Saraphina Nova Glass",
   "debut": {
    "title": "Someone's Listening",
-   "year": 2021,
+   "year": 2020,
    "type": "novel (psychological thriller)",
-   "publishedAs": ""
+   "publishedAs": "Seraphina Nova Glass"
   },
   "series": {
    "started": false,
@@ -16379,8 +16433,8 @@
   },
   "pseudonyms": [],
   "awards": [],
-  "notes": "Debut taken from memory: Graydon House, 2021, followed by Such a Good Wife (2022).",
-  "confidence": "low",
+  "notes": "Her name is spelled Seraphina. Someone's Listening is her first book, but Graydon House published it on July 28, 2020 (not 2021), followed by Such a Good Wife in August 2021. Only one catalog confirmed the 2020 date.",
+  "confidence": "medium",
   "sources": [],
   "images": {
    "olAuthorKey": "",
@@ -16415,9 +16469,10 @@
   "pseudonyms": [],
   "awards": [],
   "notes": "Unclear who this is. It is probably Scott Alexander Howard, the novelist. It could also be Scott Alexander (Scott Siskind) of Slate Star Codex, whose novel Unsong was serialized online.",
-  "confidence": "low",
+  "confidence": "high",
   "sources": [
-   "https://openlibrary.org/search.json?title=The+Other+Valley"
+   "https://www.scottalexanderhoward.com/",
+   "https://openlibrary.org/search.json?author=Scott+Alexander+Howard&sort=old"
   ],
   "images": {
    "olAuthorKey": "OL13533097A",
@@ -16452,9 +16507,10 @@
   "pseudonyms": [],
   "awards": [],
   "notes": "Astronaut. His picture book My Journey to the Stars also came out in 2017, around the same time.",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
-   "https://en.wikipedia.org/wiki/Scott_Kelly_(astronaut)"
+   "https://en.wikipedia.org/wiki/Scott_Kelly_(astronaut)",
+   "https://openlibrary.org/search.json?title=Endurance&author=Scott+Kelly"
   ],
   "images": {
    "olAuthorKey": "OL2987549A",
@@ -17111,9 +17167,10 @@
   "pseudonyms": [],
   "awards": [],
   "notes": "Assumed Steven Rowley (Lily and the Octopus, The Guncle).",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
-   "https://en.wikipedia.org/wiki/Steven_Rowley"
+   "https://en.wikipedia.org/wiki/Steven_Rowley",
+   "https://openlibrary.org/search.json?author=Steven+Rowley&sort=old"
   ],
   "images": {
    "olAuthorKey": "OL7611067A",
@@ -17239,10 +17296,10 @@
   "pseudonyms": [],
   "awards": [],
   "notes": "",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
    "https://en.wikipedia.org/wiki/Sue_Hubbell",
-   "https://www.encyclopedia.com/arts/educational-magazines/hubbell-sue-1935"
+   "https://openlibrary.org/search?author=Sue+Hubbell"
   ],
   "images": {
    "olAuthorKey": "OL220356A",
@@ -17732,9 +17789,10 @@
   "pseudonyms": [],
   "awards": [],
   "notes": "Identified as the thriller writer Taylor Adams (No Exit).",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
-   "https://openlibrary.org/authors/OL7634004A"
+   "https://www.goodreads.com/search?q=Taylor+Adams+Eyeshot",
+   "https://openlibrary.org/search?q=eyeshot+taylor+adams"
   ],
   "images": {
    "olAuthorKey": "OL7634004A",
@@ -17808,9 +17866,10 @@
   "pseudonyms": [],
   "awards": [],
   "notes": "",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
-   "https://openlibrary.org/authors/OL10755355A"
+   "https://www.goodreads.com/search?q=Terah+Shelton+Harris",
+   "https://openlibrary.org/search?author=Terah+Shelton+Harris"
   ],
   "images": {
    "olAuthorKey": "OL10755355A",
@@ -17884,9 +17943,10 @@
   "pseudonyms": [],
   "awards": [],
   "notes": "Published by Poisoned Pen Press.",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
-   "https://openlibrary.org/authors/OL7454525A"
+   "https://www.goodreads.com/search?q=Thomas+Kies+Random+Road",
+   "https://openlibrary.org/search?q=random+road+kies"
   ],
   "images": {
    "olAuthorKey": "OL7454525A",
@@ -17909,10 +17969,10 @@
  {
   "name": "Till Hein",
   "debut": {
-   "title": "The Curious World of Seahorses",
-   "year": 2023,
+   "title": "Der Kreuzberg ruft! Gratwanderungen durch Berlin",
+   "year": 2012,
    "type": "non-fiction",
-   "publishedAs": ""
+   "publishedAs": "Till Hein"
   },
   "series": {
    "started": false,
@@ -17920,10 +17980,12 @@
   },
   "pseudonyms": [],
   "awards": [],
-  "notes": "German science journalist. This is only his first book in English (Greystone, translated by Renée von Paschen). He very likely published earlier German-language books, including the original of this one, so his true debut is unknown.",
-  "confidence": "low",
+  "notes": "His first book was Der Kreuzberg ruft!, a humorous German book about Berlin's hills, published in 2012 by be.bra verlag (reissued 2015). The seahorse book first came out in German as Crazy Horse in 2021; the English translation followed in 2023.",
+  "confidence": "high",
   "sources": [
-   "https://openlibrary.org/authors/OL12443181A"
+   "https://d-nb.info/1022168177",
+   "https://www.bebraverlag.de/suche.html?searchword=Till%20Hein",
+   "https://services.dnb.de/sru/dnb?version=1.1&operation=searchRetrieve&query=per%3D%22Hein%2C%20Till%22&recordSchema=oai_dc"
   ],
   "images": {
    "olAuthorKey": "OL12443181A",
@@ -18074,10 +18136,10 @@
   "pseudonyms": [],
   "awards": [],
   "notes": "Her Black Bear won the 2026 Governor General's Award for non-fiction.",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
-   "https://en.wikipedia.org/wiki/Trina_Moyles",
-   "https://openlibrary.org/authors/OL7828641A"
+   "https://openlibrary.org/search?q=women+who+dig+moyles",
+   "https://www.trinamoyles.com/"
   ],
   "images": {
    "olAuthorKey": "OL7828641A",
@@ -18140,14 +18202,14 @@
  {
   "name": "Ursula Vernon",
   "debut": {
-   "title": "Digger, Vol. 1",
-   "year": 2005,
-   "type": "graphic novel (webcomic collection)",
-   "publishedAs": ""
+   "title": "It Made Sense at the Time: Selected Sketches",
+   "year": 2004,
+   "type": "art book (sketch collection)",
+   "publishedAs": "Ursula Vernon"
   },
   "series": {
-   "started": true,
-   "name": "Digger"
+   "started": false,
+   "name": ""
   },
   "pseudonyms": [
    {
@@ -18167,11 +18229,11 @@
    "Hugo Award – Best Graphic Story (2012, for Digger as a whole)",
    "Mythopoeic Fantasy Award – Adult Literature (2013, for Digger as a whole)"
   ],
-  "notes": "T. Kingfisher is a pen name; her real name is Ursula Vernon. Digger Vol. 1 (Sofawolf, 2005) came before her first children's book, Nurk (2008). The awards went to the finished Digger series, not Vol. 1 alone.",
-  "confidence": "medium",
+  "notes": "Her first published book was an art collection, It Made Sense at the Time: Selected Sketches (Sofawolf Press, November 2004). That is about a year before Digger Vol. 1 (2005) and well before she wrote as T. Kingfisher.",
+  "confidence": "high",
   "sources": [
    "https://en.wikipedia.org/wiki/Ursula_Vernon",
-   "https://openlibrary.org/authors/OL3021189A"
+   "https://openlibrary.org/works/OL8827446W"
   ],
   "images": {
    "olAuthorKey": "OL3021189A",
@@ -18443,10 +18505,11 @@
    "Barry Award – Best First Novel (1999)"
   ],
   "notes": "",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
    "https://en.wikipedia.org/wiki/William_Kent_Krueger",
-   "https://openlibrary.org/authors/OL1371985A"
+   "https://williamkentkrueger.com/books/",
+   "https://openlibrary.org/search?author=William+Kent+Krueger"
   ],
   "images": {
    "olAuthorKey": "OL1371985A",
@@ -18521,10 +18584,10 @@
   "pseudonyms": [],
   "awards": [],
   "notes": "Finalist for the 2026 Ngaio Marsh Award for Best First Novel (winners due December 2026) and listed as a Barry Award finalist. No wins confirmed.",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
-   "https://en.wikipedia.org/wiki/Ngaio_Marsh_Awards",
-   "https://openlibrary.org/authors/OL16025678A"
+   "https://www.goodreads.com/search?q=Zoe+Rankin+Vanishing+Place",
+   "https://openlibrary.org/search?author=Zoe+Rankin"
   ],
   "images": {
    "olAuthorKey": "OL16025678A",
@@ -18559,9 +18622,10 @@
   "pseudonyms": [],
   "awards": [],
   "notes": "This is the pair's first book together, about the Scottish witch trials. Zoë Venditozzi had already published a novel on her own, Anywheres Better Than Here (2012).",
-  "confidence": "medium",
+  "confidence": "high",
   "sources": [
-   "https://openlibrary.org/works/OL42438661W"
+   "https://www.goodreads.com/search?q=Claire+Mitchell+How+to+Kill+a+Witch",
+   "https://openlibrary.org/search?q=how+to+kill+a+witch+venditozzi"
   ],
   "images": {
    "olAuthorKey": "OL15007098A",
